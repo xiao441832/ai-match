@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上传 · 我的衣橱</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFF4F6;
+      font-family: system-ui;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      padding: 24px 20px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #F25E7A;
+      margin-bottom: 8px;
+    }
+
+    .upload-card {
+      background: white;
+      border-radius: 48px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 2px dashed #FFCAD4;
+      margin: 20px 0;
+    }
+
+    .preview-box {
+      background: #FFF1F3;
+      border-radius: 36px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      margin-bottom: 28px;
+      color: #F591A8;
+      font-weight: 500;
+    }
+
+    .btn-pink {
+      background: #F25E7A;
+      border: none;
+      border-radius: 60px;
+      padding: 14px;
+      width: 100%;
+      font-weight: bold;
+      color: white;
+      font-size: 16px;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-pink:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #F9B8C4;
+      color: #E96A85;
+      box-shadow: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 24px 20px;
+      border-top: 1px solid #FFD9E1;
+      border-radius: 28px 28px 0 0;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #C3899A;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: #F25E7A;
+      font-weight: 600;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .info-card {
+      background: #FFF0F3;
+      border-radius: 32px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    .tag-select {
+      margin: 16px 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag-option {
+      background: #FFE4EA;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #C25E78;
+    }
+
+    .tag-option.selected {
+      background: #F25E7A;
+      color: white;
+    }
+
+    .desc-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 24px;
+      border: 1px solid #FFD5DE;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-title">📸 上传单品</div>
+  <p style="color:#B47587; margin-bottom: 12px;">拍照或从相册选择，AI帮你识别分类</p>
+
+  <div class="upload-card">
+    <div class="preview-box" id="previewArea">
+      🖼️ 点击上传图片<br>支持 JPG/PNG
+    </div>
+    <input type="file" id="imageUpload" accept="image/*" class="file-input">
+
+    <!-- 描述输入 -->
+    <input type="text" id="descInput" class="desc-input" placeholder="给这套穿搭起个名字吧～ (例如：春日粉白约会look)">
+
+    <!-- 标签选择 -->
+    <div style="text-align: left; margin-top: 10px;">
+      <div style="font-size:13px; color:#C2768A; margin-bottom: 8px;">🏷️ 添加标签</div>
+      <div class="tag-select" id="tagSelect">
+        <span class="tag-option" data-tag="通勤">#通勤</span>
+        <span class="tag-option" data-tag="约会">#约会</span>
+        <span class="tag-option" data-tag="粉白穿搭">#粉白穿搭</span>
+        <span class="tag-option" data-tag="法式">#法式</span>
+        <span class="tag-option" data-tag="日常">#日常</span>
+        <span class="tag-option" data-tag="度假">#度假</span>
+      </div>
+    </div>
+
+    <button class="btn-pink" id="triggerUploadBtn">+ 选择图片</button>
+    <button class="btn-pink btn-outline" id="saveHistoryBtn" style="display: none;">💾 保存到穿搭日记</button>
+    <button class="btn-pink btn-outline" id="fakeAIBtn">✨ AI 智能搭配推荐</button>
+    <div id="uploadMessage" style="margin-top: 16px; font-size:13px; color:#CF7F93;"></div>
+  </div>
+
+  <div class="info-card">
+    <div style="font-weight: 600; margin-bottom: 8px;">🏷️ 热门标签</div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#通勤</span>
+      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#约会</span>
+      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#粉白穿搭</span>
+      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#法式</span>
+    </div>
+    <div style="margin-top: 12px; font-size:13px; color:#D9869C;">✨ 授权淘宝导入订单更方便 &gt;</div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item" onclick="window.location.href='index.html'">🏠 首页</button>
+  <button class="nav-item active" onclick="window.location.href='upload.html'">📤 上传</button>
+  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+</div>
+
+<script>
+  // 检查登录状态
+  if (!localStorage.getItem("lookie_current_user")) {
+    window.location.href = "login.html";
+  }
+  const currentUser = JSON.parse(localStorage.getItem("lookie_current_user"));
+  const userAccount = currentUser.account;
+
+  let currentImageData = null;
+  let selectedTags = [];
+
+  // 标签选择逻辑
+  document.querySelectorAll('.tag-option').forEach(tag => {
+    tag.addEventListener('click', () => {
+      const tagValue = tag.getAttribute('data-tag');
+      if (tag.classList.contains('selected')) {
+        tag.classList.remove('selected');
+        selectedTags = selectedTags.filter(t => t !== tagValue);
+      } else {
+        tag.classList.add('selected');
+        selectedTags.push(tagValue);
+      }
+    });
+  });
+
+  // 保存历史记录函数
+  function saveToHistory(imageData, description, tags) {
+    const allHistory = localStorage.getItem("lookie_upload_history");
+    let history = allHistory ? JSON.parse(allHistory) : [];
+
+    const newRecord = {
+      id: Date.now().toString(),
+      userAccount: userAccount,
+      imageData: imageData,
+      description: description || '我的穿搭记录',
+      tags: tags,
+      timestamp: Date.now()
+    };
+
+    history.push(newRecord);
+    localStorage.setItem("lookie_upload_history", JSON.stringify(history));
+
+    document.getElementById('uploadMessage').innerHTML = "✅ 已保存到穿搭日记！点击「穿搭日记」查看历史记录～";
+    document.getElementById('saveHistoryBtn').style.display = "none";
+  }
+
+  const fileInput = document.getElementById('imageUpload');
+  const previewDiv = document.getElementById('previewArea');
+  const msgDiv = document.getElementById('uploadMessage');
+  const descInput = document.getElementById('descInput');
+  const saveBtn = document.getElementById('saveHistoryBtn');
+
+  document.getElementById('triggerUploadBtn').addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        currentImageData = event.target.result;
+        previewDiv.innerHTML = `<img src="${currentImageData}" style="max-width:100%; max-height:180px; border-radius: 24px;">`;
+        msgDiv.innerHTML = "✅ 图片上传成功！填写信息后点击「保存到穿搭日记」～";
+        saveBtn.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // 保存按钮
+  saveBtn.addEventListener('click', () => {
+    if (!currentImageData) {
+      msgDiv.innerHTML = "⚠️ 请先上传图片";
+      return;
+    }
+    const description = descInput.value.trim() || "我的穿搭记录";
+    saveToHistory(currentImageData, description, selectedTags);
+  });
+
+  document.getElementById('fakeAIBtn').addEventListener('click', () => {
+    msgDiv.innerHTML = "✨ AI 为你搭配：白色法式衬衫 + 粉色伞裙 + 珍珠腋下包 💕";
+  });
+</script>
+</body>
+</html>

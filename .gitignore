@@ -1,0 +1,20 @@
+# 本地密钥和环境变量
+.env
+backend/.env
+
+# Python 虚拟环境和缓存
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 前端和编辑器临时文件
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Playwright / Codex 临时产物
+.playwright-mcp/

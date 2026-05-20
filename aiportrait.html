@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI写真 · 虚拟试穿</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFF5F7;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding-bottom: 80px;
+    }
+
+    .header {
+      background: white;
+      padding: 20px 20px 12px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .back-btn {
+      background: #FFE4EA;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F25E7A;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #F25E7A;
+      flex: 1;
+    }
+
+    .content {
+      padding: 20px 18px;
+    }
+
+    .tryon-card {
+      background: white;
+      border-radius: 32px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #FFE3E8;
+    }
+
+    .section-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #DE6D86;
+      margin-bottom: 12px;
+    }
+
+    .upload-area {
+      background: #FFF1F3;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px dashed #FFCAD4;
+      margin-bottom: 20px;
+      transition: all 0.2s;
+    }
+
+    .upload-area:hover {
+      background: #FFE8ED;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 16px;
+      margin-top: 10px;
+    }
+
+    .btn-pink {
+      background: #F25E7A;
+      border: none;
+      border-radius: 60px;
+      padding: 14px;
+      width: 100%;
+      font-weight: bold;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: 0.2s;
+    }
+
+    .btn-pink:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #F9B8C4;
+      color: #E96A85;
+      box-shadow: none;
+    }
+
+    .result-area {
+      background: #FFF0F3;
+      border-radius: 24px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .result-img {
+      max-width: 100%;
+      border-radius: 20px;
+      margin-top: 12px;
+    }
+
+    .type-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 18px;
+    }
+
+    .type-option {
+      border: 1.5px solid #FFD5DE;
+      background: #FFF7F9;
+      color: #C25E78;
+      border-radius: 18px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .type-option.active {
+      background: #F25E7A;
+      color: white;
+      border-color: #F25E7A;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: #D9869C;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .download-btn {
+      display: none;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-pink:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    /* 使用示例教程区域 */
+    .tutorial-section {
+      background: linear-gradient(135deg, #FFF5F0, #FFF0F3);
+      border-radius: 28px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .tutorial-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F25E7A;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #B87A89;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      background: #F25E7A;
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .example-hint {
+      background: #FFE8ED;
+      border-radius: 20px;
+      padding: 12px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #E25C78;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .example-btn {
+      background: #F25E7A;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 20px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 24px 20px;
+      border-top: 1px solid #FFD9E1;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #C3899A;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #FFD5DE;
+      border-top: 2px solid #F25E7A;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <button class="back-btn" onclick="window.location.href='index.html'">←</button>
+  <div class="page-title">🤖 AI写真 · 虚拟试穿</div>
+  <div style="width: 40px;"></div>
+</div>
+
+<div class="content">
+  <!-- 使用教程区域 -->
+  <div class="tutorial-section" id="tutorialSection">
+    <div class="tutorial-title">
+      <span>📖</span> 如何使用AI虚拟试穿？
+    </div>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div>点击上方区域，上传你的【人物照片】</div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div>点击下方区域，上传你想试穿的【衣服照片】</div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div>选择上装/下装/连衣裙类型</div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div>点击生成并等待AI处理结果</div>
+      </div>
+    </div>
+    <div class="example-hint">
+      💡 小贴士：人物照片建议正面站立、光线充足，效果更好哦！
+    </div>
+    <button class="example-btn" id="exampleGuideBtn">✨ 点击这里，查看上传建议</button>
+  </div>
+
+  <!-- 主要试穿功能卡片 -->
+  <div class="tryon-card">
+    <div class="section-label">📸 步骤1：上传你的照片</div>
+    <div class="upload-area" id="personUpload">
+      <div>👤 点击上传人物照片</div>
+      <div style="font-size:12px; color:#D9869C;">建议：正面站立、光线充足</div>
+      <img id="personPreview" class="preview-img" style="display:none;">
+    </div>
+    <input type="file" id="personFile" accept="image/*" style="display:none;">
+
+    <div class="section-label" style="margin-top: 10px;">👗 步骤2：选择想要试穿的衣服</div>
+    <div class="upload-area" id="clothUpload">
+      <div>👚 点击上传衣服照片</div>
+      <div style="font-size:12px; color:#D9869C;">平铺图或模特图均可</div>
+      <img id="clothPreview" class="preview-img" style="display:none;">
+    </div>
+    <input type="file" id="clothFile" accept="image/*" style="display:none;">
+
+    <div class="section-label" style="margin-top: 10px;">🧩 步骤3：选择服装类型</div>
+    <div class="type-options" id="clothTypeOptions">
+      <button type="button" class="type-option active" data-type="top">上装</button>
+      <button type="button" class="type-option" data-type="bottom">下装</button>
+      <button type="button" class="type-option" data-type="dress">连衣裙</button>
+    </div>
+
+    <button class="btn-pink" id="generateBtn">✨ AI 生成试穿效果</button>
+  </div>
+
+  <!-- 结果显示区域 -->
+  <div class="result-area" id="resultArea">
+    <div class="section-label">✨ AI 生成结果</div>
+    <img id="resultImg" class="result-img">
+    <div class="status-text" id="resultNote"></div>
+    <a class="btn-pink btn-outline download-btn" id="downloadBtn" download>⬇️ 下载结果图</a>
+    <button class="btn-pink btn-outline" id="retryBtn">🔄 重新试穿</button>
+  </div>
+
+  <div class="tryon-card">
+    <div class="section-label">💡 关于AI虚拟试穿</div>
+    <p style="font-size:13px; color:#B87A89; line-height:1.5;">
+      本功能基于AI图像合成技术，通过智能识别将您选择的衣物贴合到您的照片上。
+      支持任意衣物的试穿效果预览，帮助您在线找到最适合的穿搭！
+    </p>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item" onclick="window.location.href='index.html'">🏠 首页</button>
+  <button class="nav-item" onclick="window.location.href='upload.html'">📤 上传</button>
+  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+</div>
+
+<script>
+  // 检查登录状态
+  if (!localStorage.getItem("lookie_current_user")) {
+    window.location.href = "login.html";
+  }
+
+  const API_BASE = window.TRYON_API_BASE || 'http://127.0.0.1:5000/api';
+
+  let personImageFile = null;
+  let clothImageFile = null;
+  let selectedClothType = 'top';
+  let pollingTimer = null;
+  let currentTaskId = null;
+
+  // DOM 元素
+  const personUpload = document.getElementById('personUpload');
+  const personFile = document.getElementById('personFile');
+  const personPreview = document.getElementById('personPreview');
+  const clothUpload = document.getElementById('clothUpload');
+  const clothFile = document.getElementById('clothFile');
+  const clothPreview = document.getElementById('clothPreview');
+  const generateBtn = document.getElementById('generateBtn');
+  const resultArea = document.getElementById('resultArea');
+  const resultImg = document.getElementById('resultImg');
+  const resultNote = document.getElementById('resultNote');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const retryBtn = document.getElementById('retryBtn');
+  const clothTypeOptions = document.getElementById('clothTypeOptions');
+
+  function getCurrentUserAccount() {
+    try {
+      const raw = localStorage.getItem('lookie_current_user');
+      return raw ? JSON.parse(raw).account || '' : '';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function stopPolling() {
+    if (pollingTimer) {
+      clearInterval(pollingTimer);
+      pollingTimer = null;
+    }
+  }
+
+  function setGenerating(message) {
+    resultArea.style.display = 'block';
+    resultImg.style.display = 'none';
+    resultImg.src = '';
+    downloadBtn.style.display = 'none';
+    retryBtn.style.display = 'none';
+    resultNote.innerHTML = `<div class="loading-spinner"></div> ${message}`;
+  }
+
+  function resetGenerateButton() {
+    generateBtn.disabled = false;
+    generateBtn.textContent = '✨ AI 生成试穿效果';
+  }
+
+  function setError(message) {
+    resultArea.style.display = 'block';
+    resultImg.style.display = 'none';
+    downloadBtn.style.display = 'none';
+    retryBtn.style.display = 'block';
+    resultNote.textContent = message;
+    resetGenerateButton();
+  }
+
+  async function readJson(response) {
+    try {
+      return await response.json();
+    } catch (error) {
+      return {};
+    }
+  }
+
+  // 人物照片上传
+  personUpload.addEventListener('click', () => personFile.click());
+  personFile.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        personImageFile = file;
+        personPreview.src = ev.target.result;
+        personPreview.style.display = 'block';
+        personUpload.querySelector('div:first-child').innerHTML = '✅ 人物照片已上传';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // 衣服照片上传
+  clothUpload.addEventListener('click', () => clothFile.click());
+  clothFile.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        clothImageFile = file;
+        clothPreview.src = ev.target.result;
+        clothPreview.style.display = 'block';
+        clothUpload.querySelector('div:first-child').innerHTML = '👗 衣服照片已上传';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  clothTypeOptions.querySelectorAll('.type-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      clothTypeOptions.querySelectorAll('.type-option').forEach(item => item.classList.remove('active'));
+      btn.classList.add('active');
+      selectedClothType = btn.dataset.type;
+    });
+  });
+
+  async function pollTask(taskId) {
+    try {
+      const response = await fetch(`${API_BASE}/tryon/${taskId}`);
+      const data = await readJson(response);
+      if (!response.ok) {
+        throw new Error(data.error || '查询任务失败');
+      }
+
+      if (['PENDING', 'PRE-PROCESSING', 'RUNNING', 'POST-PROCESSING'].includes(data.status)) {
+        setGenerating('AI 正在生成中，请稍候...');
+        return true;
+      }
+
+      stopPolling();
+      resetGenerateButton();
+
+      if (data.status === 'SUCCEEDED') {
+        resultArea.style.display = 'block';
+        resultImg.src = data.result_source_url;
+        resultImg.style.display = 'block';
+        resultNote.textContent = '试穿效果已生成，结果图有效期有限，请及时下载到本地。';
+        downloadBtn.href = `${API_BASE}/tryon/${taskId}/download`;
+        downloadBtn.style.display = 'block';
+        retryBtn.style.display = 'block';
+        return false;
+      }
+
+      setError(data.error_message || '生成失败，请换一张更清晰的图片重试。');
+      return false;
+    } catch (error) {
+      stopPolling();
+      setError(error.message || '查询任务失败，请稍后重试。');
+      return false;
+    }
+  }
+
+  // AI生成试穿效果
+  async function generateTryOn() {
+    if (!personImageFile || !clothImageFile) {
+      alert('请先上传人物照片和衣服照片！');
+      return;
+    }
+
+    stopPolling();
+    generateBtn.disabled = true;
+    generateBtn.textContent = '生成中...';
+    setGenerating('正在上传图片并创建试衣任务...');
+
+    const formData = new FormData();
+    formData.append('person_image', personImageFile);
+    formData.append('garment_image', clothImageFile);
+    formData.append('cloth_type', selectedClothType);
+    formData.append('user_account', getCurrentUserAccount());
+
+    try {
+      const response = await fetch(`${API_BASE}/tryon`, {
+        method: 'POST',
+        body: formData
+      });
+      const data = await readJson(response);
+      if (!response.ok) {
+        throw new Error(data.error || '创建试衣任务失败');
+      }
+
+      currentTaskId = data.task_id;
+      const shouldContinue = await pollTask(currentTaskId);
+      if (shouldContinue) {
+        pollingTimer = setInterval(() => pollTask(currentTaskId), 5000);
+      }
+    } catch (error) {
+      stopPolling();
+      setError(error.message || '创建试衣任务失败，请稍后重试。');
+    }
+  }
+
+  generateBtn.addEventListener('click', generateTryOn);
+
+  retryBtn.addEventListener('click', () => {
+    stopPolling();
+    resultArea.style.display = 'none';
+    resultImg.style.display = 'none';
+    resultImg.src = '';
+    resultNote.textContent = '';
+    downloadBtn.style.display = 'none';
+    currentTaskId = null;
+    personImageFile = null;
+    clothImageFile = null;
+    personFile.value = '';
+    clothFile.value = '';
+    personPreview.style.display = 'none';
+    clothPreview.style.display = 'none';
+    personUpload.querySelector('div:first-child').innerHTML = '👤 点击上传人物照片';
+    clothUpload.querySelector('div:first-child').innerHTML = '👚 点击上传衣服照片';
+  });
+
+  window.addEventListener('beforeunload', stopPolling);
+
+  // 示例提示只保留上传建议，不再触发前端假合成。
+  const exampleGuideBtn = document.getElementById('exampleGuideBtn');
+
+  exampleGuideBtn.addEventListener('click', () => {
+    alert('上传建议：\n\n1. 人物照片尽量正面站立、全身或半身清晰。\n2. 衣服图片尽量主体完整、背景干净。\n3. 上衣选「上装」，裤子/半裙选「下装」，连衣裙选「连衣裙」。');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>穿搭测试 · 个人色彩诊断</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFF5F7;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding-bottom: 80px;
+    }
+
+    .header {
+      background: white;
+      padding: 20px 20px 12px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .back-btn {
+      background: #FFE4EA;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F25E7A;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #F25E7A;
+      flex: 1;
+    }
+
+    .content {
+      padding: 20px 18px;
+    }
+
+    .test-card {
+      background: white;
+      border-radius: 32px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #FFE3E8;
+    }
+
+    .question {
+      margin-bottom: 24px;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #F25E7A;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      background: #FFF0F3;
+      padding: 14px 18px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 15px;
+    }
+
+    .option.selected {
+      background: #F25E7A;
+      color: white;
+    }
+
+    .btn-pink {
+      background: #F25E7A;
+      border: none;
+      border-radius: 60px;
+      padding: 14px;
+      width: 100%;
+      font-weight: bold;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .result-area {
+      background: linear-gradient(135deg, #FFF0F3, #FFE4EA);
+      border-radius: 32px;
+      padding: 24px;
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .season-badge {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .season-name {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .color-recommend {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .color-dot {
+      width: 50px;
+      height: 50px;
+      border-radius: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .reset-btn {
+      background: #FFE4EA;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 24px;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 24px 20px;
+      border-top: 1px solid #FFD9E1;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #C3899A;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .progress {
+      background: #FFE4EA;
+      border-radius: 20px;
+      height: 8px;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar {
+      background: #F25E7A;
+      border-radius: 20px;
+      height: 8px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <button class="back-btn" onclick="window.location.href='index.html'">←</button>
+  <div class="page-title">🎨 个人色彩测试</div>
+  <div style="width: 40px;"></div>
+</div>
+
+<div class="content">
+  <div class="test-card">
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div id="testContainer"></div>
+    <button class="btn-pink" id="nextBtn" style="display:none;">下一题 →</button>
+    <button class="btn-pink" id="resultBtn" style="display:none;">查看结果 ✨</button>
+  </div>
+
+  <div class="result-area" id="resultArea">
+    <div class="season-badge" id="seasonEmoji"></div>
+    <div class="season-name" id="seasonName"></div>
+    <div id="seasonDesc" style="color:#B87A89; line-height:1.5;"></div>
+    <div class="color-recommend" id="colorRecommend"></div>
+    <div id="hairColor" style="margin:12px 0; font-size:14px;"></div>
+    <div id="makeupStyle" style="margin:12px 0; font-size:14px;"></div>
+    <button class="reset-btn" onclick="resetTest()">🔄 重新测试</button>
+  </div>
+
+  <div class="test-card">
+    <div style="font-size:13px; color:#B87A89; line-height:1.5;">
+      💡 什么是个人色彩？<br>
+      韩国流行的四季色彩理论，将适合每个人的颜色分为春、夏、秋、冬四种类型[citation:9]。<br>
+      通过测试找到最适合你的色系，让穿搭更显白、更有气质！
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item" onclick="window.location.href='index.html'">🏠 首页</button>
+  <button class="nav-item" onclick="window.location.href='upload.html'">📤 上传</button>
+  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+</div>
+
+<script>
+  if (!localStorage.getItem("lookie_current_user")) {
+    window.location.href = "login.html";
+  }
+
+  // 测试题目（基于韩国色彩测试[citation:9]）
+  const questions = [
+    {
+      text: "你的肤色属于？",
+      options: ["偏白，容易泛红", "偏黄，有暖调", "偏暗沉，偏黄绿", "偏白，带冷调"]
+    },
+    {
+      text: "你的发色更接近？",
+      options: ["浅棕色/亚麻色", "深棕色/暖黑色", "黑色/深褐色", "灰黑色/蓝黑色"]
+    },
+    {
+      text: "你戴金色饰品好看，还是银色？",
+      options: ["金色更提气色", "两者都还行", "玫瑰金", "银色更显白"]
+    },
+    {
+      text: "你更适合哪种口红颜色？",
+      options: ["珊瑚橘/蜜桃色", "豆沙色/砖红色", "橘棕色/吃土色", "玫红色/浆果色"]
+    }
+  ];
+
+  const seasons = {
+    spring: { name: "🌸 春季型 · 明亮元气", emoji: "🌸",
+      desc: "你是暖色调的春天色系！适合明亮、温暖的颜色，如珊瑚粉、柠檬黄、浅草绿。[citation:9]",
+      colors: ["#FFB347", "#FF9E8F", "#C2E0C0", "#FFCC99"],
+      hair: "推荐发色：蜜糖棕、亚麻色、奶茶色",
+      makeup: "妆容风格：元气蜜桃妆，使用珊瑚色、杏色系",
+      representative: "IU、宋慧乔"
+    },
+    summer: { name: "🎨 夏季型 · 温柔清冷", emoji: "🎨",
+      desc: "你是冷色调的夏天色系！适合柔和的冷色，如雾霾蓝、干枯玫瑰粉、薰衣草紫。[citation:9]",
+      colors: ["#A8D8EA", "#D8BFD8", "#B0C4DE", "#F0B6C8"],
+      hair: "推荐发色：灰棕色、冷棕色、雾感灰",
+      makeup: "妆容风格：清冷白开水妆，使用豆沙色、裸粉色",
+      representative: "刘亦菲、孙艺珍"
+    },
+    autumn: { name: "🍂 秋季型 · 浓郁高级", emoji: "🍂",
+      desc: "你是暖色调的秋天色系！适合浓郁的大地色，如咖啡棕、橄榄绿、砖红色、芥末黄。[citation:9]",
+      colors: ["#8B6914", "#CD853F", "#BC8F8F", "#DAA520"],
+      hair: "推荐发色：深棕色、巧克力色、红棕色",
+      makeup: "妆容风格：轻欧美妆，使用橘棕调、土色系",
+      representative: "Jennie、韩韶禧"
+    },
+    winter: { name: "❄️ 冬季型 · 冷艳大气", emoji: "❄️",
+      desc: "你是冷色调的冬天色系！适合高饱和的冷色，如宝蓝色、酒红色、纯黑、纯白。[citation:9]",
+      colors: ["#2F4F4F", "#8B0000", "#4169E1", "#4A4A4A"],
+      hair: "推荐发色：黑茶色、蓝黑色、深紫色",
+      makeup: "妆容风格：复古红唇妆，使用玫红调、浆果色",
+      representative: "Jisoo、全智贤"
+    }
+  };
+
+  let currentQuestion = 0;
+  let answers = [];
+
+  function updateProgress() {
+    const percent = ((currentQuestion + 1) / questions.length) * 100;
+    document.getElementById('progressBar').style.width = `${percent}%`;
+  }
+
+  function renderQuestion() {
+    const q = questions[currentQuestion];
+    let html = `<div class="question">
+                <div class="question-text">${currentQuestion + 1}. ${q.text}</div>
+                <div class="options">`;
+    q.options.forEach((opt, idx) => {
+      const isSelected = answers[currentQuestion] === idx;
+      html += `<div class="option ${isSelected ? 'selected' : ''}" data-idx="${idx}">${opt}</div>`;
+    });
+    html += `</div></div>`;
+    document.getElementById('testContainer').innerHTML = html;
+
+    document.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        answers[currentQuestion] = parseInt(opt.dataset.idx);
+
+        if (currentQuestion === questions.length - 1) {
+          document.getElementById('nextBtn').style.display = 'none';
+          document.getElementById('resultBtn').style.display = 'block';
+        } else {
+          document.getElementById('nextBtn').style.display = 'block';
+          document.getElementById('resultBtn').style.display = 'none';
+        }
+      });
+    });
+
+    updateProgress();
+  }
+
+  function calculateResult() {
+    const sum = answers.reduce((a, b) => a + b, 0);
+    if (sum <= 2) return seasons.spring;
+    if (sum <= 5) return seasons.summer;
+    if (sum <= 8) return seasons.autumn;
+    return seasons.winter;
+  }
+
+  function showResult() {
+    const result = calculateResult();
+    document.getElementById('testContainer').style.display = 'none';
+    document.getElementById('nextBtn').style.display = 'none';
+    document.getElementById('resultBtn').style.display = 'none';
+
+    document.getElementById('seasonEmoji').innerHTML = result.emoji;
+    document.getElementById('seasonName').innerHTML = result.name;
+    document.getElementById('seasonDesc').innerHTML = result.desc;
+
+    let colorHtml = '';
+    result.colors.forEach(color => {
+      colorHtml += `<div class="color-dot" style="background:${color}"></div>`;
+    });
+    document.getElementById('colorRecommend').innerHTML = colorHtml;
+    document.getElementById('hairColor').innerHTML = `💇 ${result.hair}`;
+    document.getElementById('makeupStyle').innerHTML = `💄 ${result.makeup}`;
+
+    document.getElementById('resultArea').style.display = 'block';
+    document.querySelector('.progress').style.display = 'none';
+  }
+
+  function resetTest() {
+    currentQuestion = 0;
+    answers = [];
+    document.getElementById('testContainer').style.display = 'block';
+    document.getElementById('resultArea').style.display = 'none';
+    document.querySelector('.progress').style.display = 'block';
+    renderQuestion();
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (answers[currentQuestion] === undefined) {
+      alert('请选择一个选项');
+      return;
+    }
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('resultBtn').addEventListener('click', () => {
+    if (answers[currentQuestion] === undefined) {
+      alert('请先完成所有题目');
+      return;
+    }
+    showResult();
+  });
+
+  renderQuestion();
+  document.getElementById('nextBtn').style.display = 'none';
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>登录 · Lookie 粉白衣橱</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(145deg, #FFF0F3 0%, #FFE4E9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      max-width: 420px;
+      width: 100%;
+      background: white;
+      border-radius: 56px;
+      box-shadow: 0 30px 45px -20px rgba(242, 94, 122, 0.3);
+      padding: 40px 28px 48px;
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 44px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #F25E7A, #FF9EB0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #E38B9F;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #B95D74;
+      margin-bottom: 6px;
+      margin-left: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 60px;
+      border: 1.5px solid #FFD5DE;
+      background: #FFFBFB;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #F5829B;
+      box-shadow: 0 0 0 3px rgba(245, 130, 155, 0.1);
+    }
+
+    .btn-pink {
+      background: #F25E7A;
+      width: 100%;
+      border: none;
+      border-radius: 60px;
+      padding: 14px;
+      color: white;
+      font-weight: 700;
+      font-size: 17px;
+      margin-top: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(242, 94, 122, 0.25);
+      transition: 0.2s;
+    }
+
+    .btn-pink:active {
+      transform: scale(0.97);
+      background: #E14767;
+    }
+
+    .switch-text {
+      text-align: center;
+      margin-top: 24px;
+      color: #9C6E7C;
+      font-size: 14px;
+    }
+
+    .switch-text span {
+      color: #F25E7A;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .error-msg {
+      color: #E25C78;
+      font-size: 12px;
+      margin-top: 5px;
+      margin-left: 12px;
+    }
+
+    .success-msg {
+      color: #4CAF50;
+      font-size: 12px;
+      margin-top: 5px;
+      margin-left: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="login-card">
+  <div class="logo">lookie</div>
+  <div class="subtitle">解锁你的造型师 · 粉白衣橱</div>
+
+  <!-- 登录表单 -->
+  <div id="loginForm">
+    <div class="input-group">
+      <label>📱 手机号 / 邮箱</label>
+      <input type="text" id="loginUser" placeholder="请输入手机号或邮箱">
+    </div>
+    <div class="input-group">
+      <label>🔒 密码</label>
+      <input type="password" id="loginPass" placeholder="请输入密码">
+    </div>
+    <div id="loginError" class="error-msg" style="display: none;"></div>
+    <button class="btn-pink" id="loginBtn">登录 →</button>
+    <div class="switch-text">
+      还没有账号？ <span id="showRegisterBtn">立即注册</span>
+    </div>
+  </div>
+
+  <!-- 注册表单 -->
+  <div id="registerForm" style="display: none;">
+    <div class="input-group">
+      <label>✨ 昵称（用于显示）</label>
+      <input type="text" id="regName" placeholder="如：蒲漫野">
+    </div>
+    <div class="input-group">
+      <label>📱 手机号 / 邮箱</label>
+      <input type="text" id="regAccount" placeholder="用于登录的账号">
+    </div>
+    <div class="input-group">
+      <label>🔐 密码（至少6位）</label>
+      <input type="password" id="regPass" placeholder="至少6个字符">
+    </div>
+    <div id="regError" class="error-msg" style="display: none;"></div>
+    <div id="regSuccess" class="success-msg" style="display: none;"></div>
+    <button class="btn-pink" id="registerConfirmBtn">注册并登录 →</button>
+    <div class="switch-text">
+      已有账号？ <span id="showLoginBtn">去登录</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 获取用户数据（初始化）
+  function getUsers() {
+    const users = localStorage.getItem("lookie_users");
+    if (users) {
+      return JSON.parse(users);
+    }
+    return [];
+  }
+
+  // 保存用户数据
+  function saveUsers(users) {
+    localStorage.setItem("lookie_users", JSON.stringify(users));
+  }
+
+  // 显示错误信息
+  function showError(element, message) {
+    element.textContent = message;
+    element.style.display = "block";
+    setTimeout(() => {
+      element.style.display = "none";
+    }, 3000);
+  }
+
+  // 显示成功信息
+  function showSuccess(element, message) {
+    element.textContent = message;
+    element.style.display = "block";
+    setTimeout(() => {
+      element.style.display = "none";
+    }, 2000);
+  }
+
+  // 登录逻辑
+  document.getElementById("loginBtn").addEventListener("click", function() {
+    const account = document.getElementById("loginUser").value.trim();
+    const password = document.getElementById("loginPass").value;
+    const errorEl = document.getElementById("loginError");
+
+    if (!account || !password) {
+      showError(errorEl, "❌ 请填写账号和密码");
+      return;
+    }
+
+    const users = getUsers();
+    const user = users.find(u => u.account === account && u.password === password);
+
+    if (user) {
+      // 登录成功，保存当前登录用户
+      localStorage.setItem("lookie_current_user", JSON.stringify({
+        account: user.account,
+        nickname: user.nickname
+      }));
+      window.location.href = "index.html";
+    } else {
+      showError(errorEl, "❌ 账号或密码错误，请重试或注册");
+    }
+  });
+
+  // 注册逻辑
+  document.getElementById("registerConfirmBtn").addEventListener("click", function() {
+    const nickname = document.getElementById("regName").value.trim();
+    const account = document.getElementById("regAccount").value.trim();
+    const password = document.getElementById("regPass").value;
+    const errorEl = document.getElementById("regError");
+    const successEl = document.getElementById("regSuccess");
+
+    // 验证规则
+    if (!nickname) {
+      showError(errorEl, "❌ 请填写昵称");
+      return;
+    }
+    if (!account) {
+      showError(errorEl, "❌ 请填写手机号/邮箱");
+      return;
+    }
+    if (!password || password.length < 6) {
+      showError(errorEl, "❌ 密码长度至少6位");
+      return;
+    }
+
+    const users = getUsers();
+    // 检查账号是否已存在
+    if (users.find(u => u.account === account)) {
+      showError(errorEl, "❌ 该账号已注册，请直接登录");
+      return;
+    }
+
+    // 注册新用户
+    const newUser = {
+      nickname: nickname,
+      account: account,
+      password: password,
+      createdAt: new Date().toISOString()
+    };
+    users.push(newUser);
+    saveUsers(users);
+
+    // 自动登录
+    localStorage.setItem("lookie_current_user", JSON.stringify({
+      account: account,
+      nickname: nickname
+    }));
+
+    showSuccess(successEl, "✅ 注册成功！正在跳转...");
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 1000);
+  });
+
+  // 切换登录/注册界面
+  const loginDiv = document.getElementById("loginForm");
+  const registerDiv = document.getElementById("registerForm");
+
+  document.getElementById("showRegisterBtn").addEventListener("click", () => {
+    loginDiv.style.display = "none";
+    registerDiv.style.display = "block";
+    // 清空错误提示
+    document.getElementById("loginError").style.display = "none";
+    document.getElementById("regError").style.display = "none";
+  });
+  document.getElementById("showLoginBtn").addEventListener("click", () => {
+    registerDiv.style.display = "none";
+    loginDiv.style.display = "block";
+    document.getElementById("regError").style.display = "none";
+    document.getElementById("loginError").style.display = "none";
+  });
+</script>
+</body>
+</html>

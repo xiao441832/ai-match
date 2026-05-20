@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>发型发色 · 趋势推荐</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFF5F7;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding-bottom: 80px;
+    }
+
+    .header {
+      background: white;
+      padding: 20px 20px 12px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .back-btn {
+      background: #FFE4EA;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #F25E7A;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #F25E7A;
+      flex: 1;
+    }
+
+    .content {
+      padding: 20px 18px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #F25E7A;
+      margin: 20px 0 12px 0;
+    }
+
+    .trend-card {
+      background: white;
+      border-radius: 28px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #FFE3E8;
+    }
+
+    .trend-img {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, #FFE4EA, #FFF0F3);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .trend-title {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .trend-desc {
+      font-size: 13px;
+      color: #B87A89;
+      line-height: 1.4;
+    }
+
+    .tag {
+      background: #FFE4EA;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      display: inline-block;
+      margin-top: 10px;
+      margin-right: 8px;
+    }
+
+    .btn-pink {
+      background: #F25E7A;
+      border: none;
+      border-radius: 60px;
+      padding: 12px;
+      width: 100%;
+      font-weight: bold;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 24px 20px;
+      border-top: 1px solid #FFD9E1;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #C3899A;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <button class="back-btn" onclick="window.location.href='index.html'">←</button>
+  <div class="page-title">💇 发型发色 · 趋势</div>
+  <div style="width: 40px;"></div>
+</div>
+
+<div class="content">
+  <div class="section-title">🔥 2026 热门发型趋势</div>
+
+  <div class="trend-card">
+    <div class="trend-img">✂️</div>
+    <div class="trend-title">层次剪锁骨发</div>
+    <div class="trend-desc">2026年大热发型！通过高低层此剪裁修饰脸型，圆脸方脸都适合，自然显瘦又减龄[citation:3]。</div>
+    <span class="tag">适合所有脸型</span>
+    <span class="tag">好整理</span>
+  </div>
+
+  <div class="trend-card">
+    <div class="trend-img">💇‍♀️</div>
+    <div class="trend-title">一刀切短发</div>
+    <div class="trend-desc">极简利落的一刀切短发持续走红，搭配木纹染更有层次感，展现高级时尚感[citation:7]。</div>
+    <span class="tag">显脸小</span>
+    <span class="tag">高级感</span>
+  </div>
+
+  <div class="trend-card">
+    <div class="trend-img">🐱</div>
+    <div class="trend-title">小貓短髮</div>
+    <div class="trend-desc">日系人气发型，微翘的发尾像小猫一样俏皮可爱，修饰下颌线条效果极佳[citation:3]。</div>
+    <span class="tag">日系</span>
+    <span class="tag">减龄</span>
+  </div>
+
+  <div class="section-title">🎨 2026 热门发色推荐</div>
+
+  <div class="trend-card">
+    <div class="trend-img">🌲</div>
+    <div class="trend-title">木纹染</div>
+    <div class="trend-desc">2026最新趋势！通过深浅层次交错的色彩设计，模拟木質纹理，在自然光下展现立体光泽感[citation:7]。</div>
+    <span class="tag">免漂</span>
+    <span class="tag">立体感</span>
+  </div>
+
+  <div class="trend-card">
+    <div class="trend-img">☕</div>
+    <div class="trend-title">奶茶棕</div>
+    <div class="trend-desc">温柔显白的奶茶色系，褪色也好看！适合亚洲肤色，不挑人不挑风格[citation:3]。</div>
+    <span class="tag">显白</span>
+    <span class="tag">不挑人</span>
+  </div>
+
+  <div class="trend-card">
+    <div class="trend-img">🌰</div>
+    <div class="trend-title">亚麻棕</div>
+    <div class="trend-desc">日系高级感发色，雾面质感显肤白，搭配层次剪更有氛围感[citation:3]。</div>
+    <span class="tag">雾感</span>
+    <span class="tag">高级</span>
+  </div>
+
+  <div class="trend-card">
+    <div class="trend-img">🍷</div>
+    <div class="trend-title">红棕色</div>
+    <div class="trend-desc">2026开运发色！融合棕色的红调更日常耐看，黄皮提亮效果超好[citation:3]。</div>
+    <span class="tag">显白</span>
+    <span class="tag">开运</span>
+  </div>
+
+  <button class="btn-pink" onclick="alert('📸 截图保存给理发师看！更多趋势请关注发型博主')">📸 保存灵感</button>
+
+  <div class="trend-card" style="background:#FFF0F3;">
+    <div style="font-size:13px; color:#B87A89; line-height:1.5;">
+      💡 小贴士<br>
+      选择发型和发色时，建议结合个人肤色、脸型和日常风格。<br>
+      可以先在APP上试色，再决定是否要染！[citation:9]
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item" onclick="window.location.href='index.html'">🏠 首页</button>
+  <button class="nav-item" onclick="window.location.href='upload.html'">📤 上传</button>
+  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+</div>
+
+<script>
+  if (!localStorage.getItem("lookie_current_user")) {
+    window.location.href = "login.html";
+  }
+</script>
+</body>
+</html>

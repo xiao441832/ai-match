@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>首页 · Lookie穿搭</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FFF5F7;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding-bottom: 80px;
+    }
+
+    .weather-bar {
+      background: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    .weather-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      color: #F25E7A;
+      font-weight: 500;
+    }
+
+    .time {
+      color: #B87A89;
+      font-size: 14px;
+    }
+
+    .welcome-section {
+      padding: 20px 20px 12px;
+    }
+
+    .greeting {
+      font-size: 26px;
+      font-weight: 700;
+      color: #F25E7A;
+    }
+
+    .sub-greeting {
+      color: #B37C8B;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .logout-btn {
+      font-size: 12px;
+      color: #E38B9F;
+      margin-top: 6px;
+      cursor: pointer;
+      text-decoration: underline;
+      display: inline-block;
+    }
+
+    .unlock-card {
+      background: linear-gradient(135deg, #F25E7A 0%, #FF8AA5 100%);
+      margin: 16px 20px;
+      border-radius: 32px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .unlock-text {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .unlock-sub {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    .upload-btn {
+      background: rgba(255,255,255,0.25);
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 24px 20px;
+      background: white;
+      padding: 20px 12px;
+      border-radius: 36px;
+      border: 1px solid #FFE8EC;
+    }
+
+    .feature-item {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: #FFF0F3;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 26px;
+    }
+
+    .feature-name {
+      font-size: 12px;
+      color: #C2768A;
+      font-weight: 500;
+    }
+
+    .ai-section {
+      margin: 20px 20px;
+      background: white;
+      border-radius: 32px;
+      padding: 20px;
+      border: 1px solid #FFE8EC;
+    }
+
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .ai-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #F25E7A;
+    }
+
+    .ai-try-btn {
+      background: #F25E7A;
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .ai-tag {
+      background: #FFE4EA;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      color: #E25C78;
+      display: inline-block;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .trend-section {
+      margin: 20px 20px;
+    }
+
+    .trend-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .trend-title {
+      font-weight: 700;
+      color: #DE6D86;
+      font-size: 17px;
+    }
+
+    .more-link {
+      color: #E38B9F;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .trend-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .trend-chip {
+      background: #FFECEF;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 14px;
+      color: #C25773;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trend-chip:hover {
+      background: #F25E7A;
+      color: white;
+    }
+
+    .trend-chip .like-count {
+      font-size: 11px;
+      background: rgba(0,0,0,0.1);
+      padding: 2px 6px;
+      border-radius: 20px;
+    }
+
+    .trend-chip:hover .like-count {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .outfit-card {
+      background: white;
+      border-radius: 28px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #FFE3E8;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      background: #FCE4EA;
+      border-radius: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      color: #F25E7A;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 12px;
+      color: #B76F81;
+      font-size: 13px;
+    }
+
+    .like-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #B76F81;
+    }
+
+    .like-btn.liked {
+      color: #F25E7A;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 24px 20px;
+      border-top: 1px solid #FFD9E1;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #C3899A;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .nav-item.active {
+      color: #F25E7A;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<div class="weather-bar">
+  <div class="time" id="currentTime">13:49</div>
+  <div class="weather-info">
+    <span>🌧️</span>
+    <span>21/27℃</span>
+    <span>小雨</span>
+  </div>
+</div>
+
+<div class="welcome-section">
+  <div class="greeting" id="userNameDisplay">👋 你好，</div>
+  <div class="sub-greeting">今日穿搭灵感 · 粉白日记</div>
+  <div class="logout-btn" id="logoutBtn">退出登录</div>
+</div>
+
+<div class="unlock-card">
+  <div>
+    <div class="unlock-text">✨ 解锁你的造型师！</div>
+    <div class="unlock-sub">上传服饰到衣橱</div>
+  </div>
+  <div class="upload-btn" onclick="window.location.href='upload.html'">+ 去上传</div>
+</div>
+
+<div class="feature-grid">
+  <div class="feature-item" onclick="window.location.href='history.html'">
+    <div class="feature-icon">📔</div>
+    <div class="feature-name">穿搭日记</div>
+  </div>
+  <div class="feature-item" onclick="window.location.href='colortest.html'">
+    <div class="feature-icon">📊</div>
+    <div class="feature-name">穿搭测试</div>
+  </div>
+  <div class="feature-item" onclick="window.location.href='aiportrait.html'">
+    <div class="feature-icon">👗</div>
+    <div class="feature-name">自由试穿</div>
+  </div>
+  <div class="feature-item" onclick="window.location.href='hair.html'">
+    <div class="feature-icon">💇</div>
+    <div class="feature-name">发型发色</div>
+  </div>
+  <div class="feature-item" onclick="window.location.href='aiportrait.html'">
+    <div class="feature-icon">🤖</div>
+    <div class="feature-name">AI写真</div>
+  </div>
+  <div class="feature-item" onclick="window.location.href='ai-match.html'">
+    <div class="feature-icon">🎨</div>
+    <div class="feature-name">智能搭配</div>
+  </div>
+  <div class="feature-item" onclick="window.location.href='photosearch.html'">
+    <div class="feature-icon">📸</div>
+    <div class="feature-name">拍照识衣</div>
+  </div>
+  <div class="feature-item" onclick="showFavorites()">
+    <div class="feature-icon">❤️</div>
+    <div class="feature-name">我的收藏</div>
+  </div>
+</div>
+
+<!-- AI帮我搭 跳转到 ai-match.html -->
+<div class="ai-section">
+  <div class="ai-header">
+    <div class="ai-title">🤖 AI帮我搭</div>
+    <button class="ai-try-btn" onclick="window.location.href='ai-match.html'">去试试 →</button>
+  </div>
+  <div>
+    <span class="ai-tag" onclick="window.location.href='ai-match.html'">🌸 粉白系</span>
+    <span class="ai-tag" onclick="window.location.href='ai-match.html'">🎀 法式复古</span>
+    <span class="ai-tag" onclick="window.location.href='ai-match.html'">🏃 户外机能</span>
+    <span class="ai-tag" onclick="window.location.href='ai-match.html'">💼 通勤简约</span>
+  </div>
+</div>
+
+<!-- 流行趋势 - 根据点赞数动态排序 -->
+<div class="trend-section">
+  <div class="trend-header">
+    <div class="trend-title">🔥 全部流行趋势</div>
+    <div class="more-link" onclick="showAllTrends()">更多流行趋势 ></div>
+  </div>
+  <div class="trend-scroll" id="trendScroll">
+    <!-- 动态加载流行分类 -->
+  </div>
+</div>
+
+<!-- 穿搭帖子列表 - 按点赞数排序 -->
+<div style="padding: 0 20px;" id="postsContainer">
+  <!-- 动态加载穿搭帖子 -->
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="window.location.href='index.html'">🏠 首页</button>
+  <button class="nav-item" onclick="window.location.href='upload.html'">📤 上传</button>
+  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+</div>
+
+<script>
+  // 更新时间
+  function updateTime() {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    document.getElementById('currentTime').textContent = `${hours}:${minutes}`;
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+
+  // 检查登录
+  const currentUser = localStorage.getItem("lookie_current_user");
+  if (!currentUser) {
+    window.location.href = "login.html";
+  }
+  const user = JSON.parse(currentUser);
+  document.getElementById("userNameDisplay").innerHTML = `👋 你好，${user.nickname}`;
+
+  // 退出登录
+  document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("lookie_current_user");
+    window.location.href = "login.html";
+  });
+
+  // 收藏功能
+  function showFavorites() {
+    const favorites = JSON.parse(localStorage.getItem('lookie_favorites') || '[]');
+    if (favorites.length === 0) {
+      alert('暂无收藏内容\n在衣橱或圈子中点击❤️即可收藏喜欢的搭配～');
+    } else {
+      window.location.href = 'wardrobe.html';
+    }
+  }
+
+  // ========== 流行趋势 - 基于点赞数排序 ==========
+
+  // 获取所有帖子（从 localStorage）
+  function getAllPosts() {
+    const posts = localStorage.getItem("lookie_circle_posts");
+    return posts ? JSON.parse(posts) : [];
+  }
+
+  // 统计每个分类/标签的点赞总数
+  function getCategoryLikeStats() {
+    const posts = getAllPosts();
+    const categoryStats = {};
+
+    // 预设分类
+    const categories = ['全部搭配', '美甲', '夏装上新', '显白', '户外机能', '轻熟法式'];
+    categories.forEach(cat => { categoryStats[cat] = 0; });
+
+    // 统计每个帖子中标签的点赞数
+    posts.forEach(post => {
+      const likes = post.likes || 0;
+      if (post.tags && post.tags.length > 0) {
+        post.tags.forEach(tag => {
+          // 将标签映射到分类
+          if (tag.includes('通勤') || tag.includes('日常')) {
+            categoryStats['全部搭配'] += likes;
+          }
+          if (tag.includes('约会') || tag.includes('法式')) {
+            categoryStats['轻熟法式'] += likes;
+            categoryStats['全部搭配'] += likes;
+          }
+          if (tag.includes('粉白') || tag.includes('粉白穿搭')) {
+            categoryStats['显白'] += likes;
+            categoryStats['全部搭配'] += likes;
+          }
+          if (tag.includes('户外') || tag.includes('机能')) {
+            categoryStats['户外机能'] += likes;
+          }
+          if (tag.includes('夏装') || tag.includes('度假')) {
+            categoryStats['夏装上新'] += likes;
+          }
+        });
+      }
+      // 默认计入全部搭配
+      categoryStats['全部搭配'] += likes;
+    });
+
+    // 如果没有数据，给一些默认演示数据
+    let hasData = false;
+    for (let key in categoryStats) {
+      if (categoryStats[key] > 0) hasData = true;
+    }
+
+    if (!hasData) {
+      // 演示数据
+      categoryStats['全部搭配'] = 874;
+      categoryStats['美甲'] = 342;
+      categoryStats['夏装上新'] = 567;
+      categoryStats['显白'] = 621;
+      categoryStats['户外机能'] = 289;
+      categoryStats['轻熟法式'] = 445;
+    }
+
+    return categoryStats;
+  }
+
+  // 渲染流行趋势（按点赞数排序）
+  function renderTrendingCategories() {
+    const stats = getCategoryLikeStats();
+
+    // 转换为数组并排序（按点赞数降序）
+    const sortedCategories = Object.entries(stats)
+      .map(([name, likes]) => ({ name, likes }))
+      .sort((a, b) => b.likes - a.likes);
+
+    const container = document.getElementById('trendScroll');
+    let html = '';
+    sortedCategories.forEach(cat => {
+      html += `
+                    <div class="trend-chip" onclick="filterByCategory('${cat.name}')">
+                        ${cat.name}
+                        <span class="like-count">❤️ ${cat.likes}</span>
+                    </div>
+                `;
+    });
+    container.innerHTML = html;
+  }
+
+  // 按分类筛选帖子
+  function filterByCategory(category) {
+    const posts = getAllPosts();
+    let filteredPosts = posts;
+
+    if (category !== '全部搭配') {
+      filteredPosts = posts.filter(post => {
+        if (!post.tags) return false;
+        return post.tags.some(tag => {
+          if (category === '轻熟法式') return tag.includes('法式') || tag.includes('约会');
+          if (category === '显白') return tag.includes('粉白') || tag.includes('显白');
+          if (category === '户外机能') return tag.includes('户外') || tag.includes('机能');
+          if (category === '夏装上新') return tag.includes('夏装') || tag.includes('度假');
+          if (category === '美甲') return tag.includes('美甲');
+          return tag.includes(category);
+        });
+      });
+    }
+
+    renderPosts(filteredPosts, category);
+  }
+
+  // 显示所有趋势详情
+  function showAllTrends() {
+    const stats = getCategoryLikeStats();
+    const sorted = Object.entries(stats).sort((a,b) => b[1] - a[1]);
+    let message = '📊 流行趋势排行（按点赞数）\n\n';
+    sorted.forEach(([name, likes], idx) => {
+      message += `${idx+1}. ${name}  ❤️ ${likes}\n`;
+    });
+    message += '\n点击分类可筛选查看对应穿搭～';
+    alert(message);
+  }
+
+  // ========== 渲染帖子（按点赞数排序） ==========
+
+  function formatTime(timestamp) {
+    const date = new Date(timestamp);
+    const now = new Date();
+    const diff = Math.floor((now - date) / 1000);
+    if (diff < 60) return '刚刚';
+    if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
+    if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
+    if (diff < 604800) return Math.floor(diff / 86400) + '天前';
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    return `${month}.${day}`;
+  }
+
+  function likePost(postId) {
+    let posts = getAllPosts();
+    const post = posts.find(p => p.id === postId);
+    if (post) {
+      post.likes = (post.likes || 0) + 1;
+      localStorage.setItem("lookie_circle_posts", JSON.stringify(posts));
+      renderPosts(posts);
+      renderTrendingCategories(); // 更新流行趋势排名
+    }
+  }
+
+  function renderPosts(posts, filterCategory = null) {
+    // 按点赞数排序（热门优先）
+    const sortedPosts = [...posts].sort((a, b) => (b.likes || 0) - (a.likes || 0));
+
+    const container = document.getElementById('postsContainer');
+
+    if (sortedPosts.length === 0) {
+      container.innerHTML = `
+                    <div style="text-align:center; padding:60px 20px; background:white; border-radius:40px;">
+                        <div style="font-size:48px;">📭</div>
+                        <div style="color:#C2768A;">暂无穿搭动态</div>
+                        <div style="font-size:13px; color:#D9869C; margin-top:8px;">快去发布你的第一条穿搭吧～</div>
+                    </div>
+                `;
+      return;
+    }
+
+    let html = '';
+    if (filterCategory) {
+      html += `<div style="margin-bottom:12px; font-size:13px; color:#F25E7A;">✨ 当前筛选：${filterCategory}</div>`;
+    }
+
+    sortedPosts.forEach(post => {
+      const tagDisplay = post.tags && post.tags.length > 0
+        ? post.tags.map(t => `#${t}`).join(' ')
+        : '';
+
+      html += `
+                    <div class="outfit-card">
+                        <div class="user-info">
+                            <div class="avatar">${post.userAvatar || post.userNickname?.charAt(0) || '👤'}</div>
+                            <div>
+                                <div class="username">${post.userNickname || '用户'}</div>
+                                <div style="font-size:12px; color:#D07F94;">${formatTime(post.timestamp)}</div>
+                            </div>
+                        </div>
+                        ${post.imageData ? `<img src="${post.imageData}" style="width:100%; border-radius:20px; margin-bottom:12px; max-height:250px; object-fit:cover;">` : ''}
+                        <div style="font-weight: 500;">${post.description || '我的穿搭记录'}</div>
+                        <div style="font-size:12px; color:#E38B9F; margin:6px 0;">${tagDisplay}</div>
+                        <div class="stats">
+                            <button class="like-btn" onclick="likePost('${post.id}')">
+                                ❤️ ${post.likes || 0}
+                            </button>
+                            <span>💬 ${post.comments || 0}</span>
+                            <span>📤 分享</span>
+                        </div>
+                    </div>
+                `;
+    });
+    container.innerHTML = html;
+  }
+
+  // 初始加载
+  function initHome() {
+    renderTrendingCategories();
+    const posts = getAllPosts();
+    renderPosts(posts);
+  }
+
+  initHome();
+
+  // 将函数挂载到 window 以便 onclick 调用
+  window.likePost = likePost;
+  window.filterByCategory = filterByCategory;
+  window.showAllTrends = showAllTrends;
+</script>
+</body>
+</html>
