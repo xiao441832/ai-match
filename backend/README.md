@@ -71,14 +71,14 @@ http://127.0.0.1:5000
 另开一个 PowerShell：
 
 ```powershell
-cd D:\Github\ai-match
+cd D:\Github\ai-match\frontend
 python -m http.server 8000
 ```
 
 浏览器打开：
 
 ```text
-http://127.0.0.1:8000/aiportrait.html
+http://127.0.0.1:8000/pages/aiportrait.html
 ```
 
 ## 7. 验证流程

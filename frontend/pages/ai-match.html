@@ -260,10 +260,6 @@
       <div class="api-option" data-api="perfect">💄 玩美移动 API</div>
       <div class="api-option" data-api="custom">🔧 自定义 API</div>
     </div>
-    <div id="apiKeyArea" style="display: none; margin-top: 16px;">
-      <input type="text" id="apiKeyInput" class="desc-input" placeholder="请输入 API Key" style="width:100%; padding:12px; border-radius:60px; border:1px solid #FFD5DE;">
-      <button id="saveApiKeyBtn" class="btn-pink btn-outline" style="margin-top:8px;">保存 API Key</button>
-    </div>
   </div>
 
   <!-- 输入区域：可选上传图片或选择风格 -->
@@ -304,7 +300,7 @@
       • <strong>Mapp Fashion API</strong>：基于用户画像的个性化推荐[citation:1]<br>
       • <strong>玩美移动 API</strong>：虚拟试穿 + 智能搭配[citation:4][citation:6]<br>
       • <strong>阿里云 OutfitAnyone</strong>：虚拟试穿模型[citation:5]<br><br>
-      申请 API Key 后在上方选择对应服务即可接入。
+      真实服务凭证统一放在后端环境变量中，前端只调用后端接口。
     </p>
   </div>
 </div>
@@ -324,7 +320,6 @@
   let currentApi = "demo";
   let currentStyle = "daily";
   let currentClothesImage = null;
-  let apiKey = localStorage.getItem("lookie_api_key") || "";
 
   // 模拟搭配数据（演示用）
   const mockOutfits = {
@@ -367,41 +362,36 @@
       opt.classList.add('selected');
       currentApi = opt.getAttribute('data-api');
 
-      const apiKeyArea = document.getElementById('apiKeyArea');
       const apiDesc = document.getElementById('apiDesc');
 
       if (currentApi === "demo") {
-        apiKeyArea.style.display = "none";
         apiDesc.innerHTML = `当前使用演示模式，展示 AI 智能搭配效果。<br><br>
                         如需接入真实 API：<br>
                         • <strong>Mapp Fashion API</strong>：基于用户画像的个性化推荐[citation:1]<br>
                         • <strong>玩美移动 API</strong>：虚拟试穿 + 智能搭配[citation:4][citation:6]<br>
                         • <strong>阿里云 OutfitAnyone</strong>：虚拟试穿模型[citation:5]<br><br>
-                        申请 API Key 后在上方选择对应服务即可接入。`;
+                        真实服务凭证统一放在后端环境变量中，前端只调用后端接口。`;
       } else if (currentApi === "mapp") {
-        apiKeyArea.style.display = "block";
         apiDesc.innerHTML = `Mapp Fashion API 提供基于用户画像的个性化服装推荐。<br>
                         <br>接入方式：<br>
-                        1. 访问 Mapp Fashion 官网申请 API Key<br>
-                        2. 调用 <code>GET /items/top</code> 获取推荐[citation:7]<br>
-                        3. 传入用户偏好和风格参数<br>
+                        1. 后端保存服务凭证和推荐接口地址<br>
+                        2. 前端调用自己的后端推荐接口<br>
+                        3. 后端传入用户偏好和风格参数<br>
                         <br>💡 适合：个性化首页推荐、搭配建议。`;
       } else if (currentApi === "perfect") {
-        apiKeyArea.style.display = "block";
         apiDesc.innerHTML = `玩美移动 AI 虚拟试衣 API 提供虚拟试穿 + 智能搭配能力。<br>
                         <br>接入方式：<br>
-                        1. 访问 Perfect Corp. 官网申请 API Key[citation:6]<br>
-                        2. 上传用户照片和衣服图片[citation:8]<br>
-                        3. AI 返回试穿效果和搭配建议<br>
+                        1. 后端保存服务凭证并调用第三方接口<br>
+                        2. 前端只上传用户照片和衣服图片到后端[citation:8]<br>
+                        3. 后端返回试穿效果和搭配建议<br>
                         <br>💡 适合：虚拟试穿、完整造型推荐。`;
       } else if (currentApi === "custom") {
-        apiKeyArea.style.display = "block";
         apiDesc.innerHTML = `自定义 API 接入<br>
                         <br>你可以接入自己的 AI 服务端点：<br>
                         1. 支持阿里云 OutfitAnyone 等模型[citation:5]<br>
                         2. 支持 Loom 混合推荐系统[citation:3]<br>
                         3. 支持 Vmake AI Fashion Model[citation:9]<br>
-                        <br>💡 请联系开发者配置自定义 API 端点。`;
+                        <br>💡 请在后端配置自定义服务端点和凭证。`;
       }
     });
   });
@@ -434,21 +424,6 @@
       reader.readAsDataURL(file);
     }
   });
-
-  // 保存 API Key
-  document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
-    const newApiKey = document.getElementById('apiKeyInput').value.trim();
-    if (newApiKey) {
-      apiKey = newApiKey;
-      localStorage.setItem("lookie_api_key", apiKey);
-      alert('API Key 已保存！');
-    }
-  });
-
-  // 加载已保存的 API Key
-  if (apiKey) {
-    document.getElementById('apiKeyInput').value = apiKey;
-  }
 
   // 模拟真实 API 调用（根据当前选择的 API 返回不同格式）
   async function callAIAPI(style, image) {

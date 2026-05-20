@@ -40,16 +40,25 @@ AI Match 是一个粉白圆角移动端风格的 AI 穿搭前端项目，当前�
 
 ```text
 ai-match/
-  index.html
-  login.html
-  aiportrait.html
-  history.html
-  wardrobe.html
-  upload.html
-  ai-match.html
-  colortest.html
-  hair.html
-  photosearch.html
+  frontend/
+    index.html
+    README.md
+    pages/
+      index.html
+      login.html
+      aiportrait.html
+      history.html
+      wardrobe.html
+      upload.html
+      ai-match.html
+      colortest.html
+      hair.html
+      photosearch.html
+    assets/
+      css/
+      js/
+        tryon-page.js
+      images/
   backend/
     app/
       models/
@@ -153,13 +162,14 @@ http://127.0.0.1:5000
 
 ```powershell
 cd D:\Github\ai-match
+cd frontend
 python -m http.server 8000
 ```
 
 浏览器打开：
 
 ```text
-http://127.0.0.1:8000/aiportrait.html
+http://127.0.0.1:8000/pages/aiportrait.html
 ```
 
 ## 试衣接口
