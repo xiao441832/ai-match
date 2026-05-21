@@ -4,19 +4,22 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parents[1]
+INSTANCE_DIR = BASE_DIR / "instance"
 load_dotenv(BASE_DIR / ".env")
+
+
+def sqlite_database_uri():
+    db_path = Path(os.getenv("SQLITE_DB_PATH") or INSTANCE_DIR / "ai_match.sqlite3")
+    if not db_path.is_absolute():
+        db_path = BASE_DIR / db_path
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    return f"sqlite:///{db_path.as_posix()}"
 
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    SQLALCHEMY_DATABASE_URI = (
-        f"mysql+pymysql://{os.getenv('MYSQL_USER', 'root')}:"
-        f"{os.getenv('MYSQL_PASSWORD', '')}@"
-        f"{os.getenv('MYSQL_HOST', '127.0.0.1')}:"
-        f"{os.getenv('MYSQL_PORT', '3306')}/"
-        f"{os.getenv('MYSQL_DATABASE', 'ai_match')}?charset=utf8mb4"
-    )
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or sqlite_database_uri()
 
     MAX_IMAGE_MB = int(os.getenv("MAX_IMAGE_MB", "5"))
     MAX_CONTENT_LENGTH = MAX_IMAGE_MB * 1024 * 1024 * 2

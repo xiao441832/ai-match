@@ -8,6 +8,10 @@ backend/.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+backend/instance/
 
 # 前端和编辑器临时文件
 node_modules/
@@ -18,3 +22,5 @@ Thumbs.db
 
 # Playwright / Codex 临时产物
 .playwright-mcp/
+server.log
+server.err.log

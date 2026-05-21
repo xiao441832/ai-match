@@ -16,13 +16,9 @@ pip install -r requirements.txt
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-## 2. 创建 MySQL 数据库
+## 2. 配置 SQLite 数据库
 
-登录 MySQL 后执行：
-
-```sql
-CREATE DATABASE ai_match DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
+默认数据库文件是 `backend/instance/ai_match.sqlite3`，启动或初始化表结构时会自动创建目录和文件。如需自定义位置，在 `.env` 中修改 `SQLITE_DB_PATH`。
 
 ## 3. 配置后端环境变量
 
@@ -32,7 +28,7 @@ copy .env.example .env
 
 然后编辑 `.env`，填写：
 
-- MySQL 用户名和密码。
+- SQLite 数据库文件路径。
 - OSS AccessKey、Endpoint、Bucket、公网访问域名。
 - 百炼 API Key。
 

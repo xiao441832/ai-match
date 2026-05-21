@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 将现有 `aiportrait.html` 从前端模拟试衣改造成 Flask + MySQL + OSS + 百炼 `aitryon-plus` 的真实异步试衣闭环。
+**Goal:** 将现有 `aiportrait.html` 从前端模拟试衣改造成 Flask + SQLite + OSS + 百炼 `aitryon-plus` 的真实异步试衣闭环。
 
 **Architecture:** 后端采用 Flask app factory、Blueprint、Flask-SQLAlchemy 和服务层拆分。前端继续保留现有粉白圆角移动端风格，只替换上传、生成、轮询、展示、下载逻辑。输入图片上传 OSS，模型输出图不进 OSS、不落后端文件系统，只通过下载代理保存到用户本地。
 
-**Tech Stack:** Python Flask, Flask-SQLAlchemy, Flask-Migrate, MySQL, PyMySQL, python-dotenv, oss2, requests, pytest, 原生 HTML/CSS/JavaScript。
+**Tech Stack:** Python Flask, Flask-SQLAlchemy, Flask-Migrate, SQLite, python-dotenv, oss2, requests, pytest, 原生 HTML/CSS/JavaScript。
 
 ---
 
@@ -46,7 +46,6 @@ Flask==3.0.3
 Flask-Cors==4.0.1
 Flask-Migrate==4.0.7
 Flask-SQLAlchemy==3.1.1
-PyMySQL==1.1.1
 python-dotenv==1.0.1
 oss2==2.18.6
 requests==2.32.3
@@ -60,11 +59,7 @@ FLASK_ENV=development
 FLASK_DEBUG=1
 SECRET_KEY=请替换为随机字符串
 
-MYSQL_HOST=127.0.0.1
-MYSQL_PORT=3306
-MYSQL_USER=root
-MYSQL_PASSWORD=请填写你的MySQL密码
-MYSQL_DATABASE=ai_match
+SQLITE_DB_PATH=instance/ai_match.sqlite3
 
 OSS_ACCESS_KEY_ID=请填写你的OSS AccessKey ID
 OSS_ACCESS_KEY_SECRET=请填写你的OSS AccessKey Secret
@@ -105,19 +100,22 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parents[1]
+INSTANCE_DIR = BASE_DIR / "instance"
 load_dotenv(BASE_DIR / ".env")
+
+
+def sqlite_database_uri():
+    db_path = Path(os.getenv("SQLITE_DB_PATH") or INSTANCE_DIR / "ai_match.sqlite3")
+    if not db_path.is_absolute():
+        db_path = BASE_DIR / db_path
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    return f"sqlite:///{db_path.as_posix()}"
 
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    SQLALCHEMY_DATABASE_URI = (
-        f"mysql+pymysql://{os.getenv('MYSQL_USER', 'root')}:"
-        f"{os.getenv('MYSQL_PASSWORD', '')}@"
-        f"{os.getenv('MYSQL_HOST', '127.0.0.1')}:"
-        f"{os.getenv('MYSQL_PORT', '3306')}/"
-        f"{os.getenv('MYSQL_DATABASE', 'ai_match')}?charset=utf8mb4"
-    )
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or sqlite_database_uri()
 
     MAX_IMAGE_MB = int(os.getenv("MAX_IMAGE_MB", "5"))
     MAX_CONTENT_LENGTH = MAX_IMAGE_MB * 1024 * 1024 * 2
@@ -1028,13 +1026,9 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-- [ ] **Step 2: 准备 MySQL**
+- [ ] **Step 2: 准备 SQLite**
 
-Run:
-
-```sql
-CREATE DATABASE ai_match DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
+默认数据库文件是 `backend/instance/ai_match.sqlite3`，初始化表结构时会自动创建。
 
 - [ ] **Step 3: 初始化表**
 
@@ -1086,7 +1080,7 @@ Open: `http://127.0.0.1:8000/aiportrait.html`
 - 上传衣服图后有预览。
 - 可以选择上装、下装、连衣裙。
 - 点击生成后按钮禁用并显示生成中。
-- 后端 MySQL 新增一条 `tryon_tasks` 记录。
+- 后端 SQLite 新增一条 `tryon_tasks` 记录。
 - 任务成功后展示模型结果图。
 - 点击下载按钮会下载结果图到用户本地。
 - API Key 未出现在 `aiportrait.html`。

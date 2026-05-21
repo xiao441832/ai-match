@@ -15,7 +15,7 @@ AI Match 是一个粉白圆角移动端风格的 AI 穿搭前端项目，当前�
 - 前端每 5 秒查询任务状态。
 - 任务成功后展示模型生成图。
 - 结果图通过后端下载代理保存到用户本地。
-- MySQL 保存试衣任务记录。
+- SQLite 保存试衣任务记录。
 
 ## 技术栈
 
@@ -32,7 +32,7 @@ AI Match 是一个粉白圆角移动端风格的 AI 穿搭前端项目，当前�
 - Flask
 - Flask-SQLAlchemy
 - Flask-Migrate
-- MySQL
+- SQLite
 - 阿里云 OSS
 - 阿里云百炼 `aitryon-plus`
 
@@ -89,11 +89,7 @@ copy .env.example .env
 然后在 `backend/.env` 中填写自己的配置：
 
 ```env
-MYSQL_HOST=127.0.0.1
-MYSQL_PORT=3306
-MYSQL_USER=root
-MYSQL_PASSWORD=你的MySQL密码
-MYSQL_DATABASE=ai_match
+SQLITE_DB_PATH=instance/ai_match.sqlite3
 
 OSS_ACCESS_KEY_ID=你的OSS AccessKey ID
 OSS_ACCESS_KEY_SECRET=你的OSS AccessKey Secret
@@ -120,11 +116,9 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 2. 创建 MySQL 数据库
+### 2. 确认 SQLite 数据库路径
 
-```sql
-CREATE DATABASE ai_match DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
+默认数据库文件是 `backend/instance/ai_match.sqlite3`，启动或初始化表结构时会自动创建目录和文件。如需自定义位置，在 `backend/.env` 中修改 `SQLITE_DB_PATH`。
 
 ### 3. 初始化数据表
 

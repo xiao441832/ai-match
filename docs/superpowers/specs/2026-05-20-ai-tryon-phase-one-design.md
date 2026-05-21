@@ -2,14 +2,14 @@
 
 ## Goal
 
-Build a real first-phase AI virtual try-on workflow for the existing pink-and-white mobile HTML project. The first phase upgrades `aiportrait.html` from a local canvas demo to a Flask API backed by MySQL, Alibaba Cloud OSS, and Alibaba Cloud Model Studio `aitryon-plus`.
+Build a real first-phase AI virtual try-on workflow for the existing pink-and-white mobile HTML project. The first phase upgrades `aiportrait.html` from a local canvas demo to a Flask API backed by SQLite, Alibaba Cloud OSS, and Alibaba Cloud Model Studio `aitryon-plus`.
 
 ## Scope
 
 This phase includes:
 
 - A Flask backend under `backend/`.
-- MySQL persistence through Flask-SQLAlchemy.
+- SQLite persistence through Flask-SQLAlchemy.
 - OSS upload for the user person image and garment image.
 - `aitryon-plus` asynchronous task creation and polling.
 - `aiportrait.html` changes for selecting a person image, garment image, and garment type.
@@ -36,7 +36,7 @@ This phase does not include:
 7. The frontend sends `POST /api/tryon` as `multipart/form-data`.
 8. The backend uploads both input images to OSS and gets public URLs.
 9. The backend creates an `aitryon-plus` task.
-10. The backend saves the task record to MySQL and returns `task_id`.
+10. The backend saves the task record to SQLite and returns `task_id`.
 11. The frontend calls `GET /api/tryon/{task_id}` every 5 seconds.
 12. While the task is `PENDING` or `RUNNING`, the page shows a generating state.
 13. When the task is `SUCCEEDED`, the page displays `result_source_url` and a download button.
@@ -76,7 +76,7 @@ Creates the Flask app through an app factory, loads configuration, initializes e
 
 ### `app/config.py`
 
-Reads all configuration from environment variables. API keys, OSS secrets, MySQL password, and Model Studio credentials must only exist in `.env` on the backend.
+Reads all configuration from environment variables. API keys, OSS secrets, and Model Studio credentials must only exist in `.env` on the backend.
 
 ### `app/extensions.py`
 
@@ -128,7 +128,7 @@ Fields:
 - `created_at`: datetime.
 - `updated_at`: datetime.
 
-No generated result image file is stored in MySQL, OSS, or the backend filesystem in phase one.
+No generated result image file is stored in SQLite, OSS, or the backend filesystem in phase one.
 
 ## API Contract
 
@@ -250,11 +250,7 @@ FLASK_ENV=development
 FLASK_DEBUG=1
 SECRET_KEY=replace-me
 
-MYSQL_HOST=127.0.0.1
-MYSQL_PORT=3306
-MYSQL_USER=root
-MYSQL_PASSWORD=replace-me
-MYSQL_DATABASE=ai_match
+SQLITE_DB_PATH=instance/ai_match.sqlite3
 
 OSS_ACCESS_KEY_ID=replace-me
 OSS_ACCESS_KEY_SECRET=replace-me
@@ -277,7 +273,7 @@ Windows 11 local development will use:
 
 - Python virtual environment under `backend/.venv`.
 - `pip install -r requirements.txt`.
-- A local MySQL database named `ai_match`.
+- A local SQLite database file at `backend/instance/ai_match.sqlite3`.
 - `.env` copied from `.env.example`.
 - Flask migrations or `db.create_all()` for initial local table creation.
 - A static frontend server such as VS Code Live Server, `python -m http.server`, or direct file opening if CORS origin is configured accordingly.
@@ -288,6 +284,6 @@ Windows 11 local development will use:
 - Input images are uploaded to OSS.
 - Generated model output is not stored in OSS or the backend filesystem.
 - API keys and secrets are backend-only.
-- The backend records task metadata in MySQL.
+- The backend records task metadata in SQLite.
 - Polling and local download are covered.
 - No second-phase login, wardrobe migration, or generated-result persistence is included.
