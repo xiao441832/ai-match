@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>AI写真 · 虚拟试穿</title>
+  <title>AI写真 · 虚拟试衣 | Lookie</title>
   <style>
     * {
       margin: 0;
@@ -14,7 +14,8 @@
     body {
       background: #FFF5F7;
       font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      padding-bottom: 80px;
+      padding-bottom: 88px;
+      color: #6B5260;
     }
 
     .header {
@@ -65,7 +66,7 @@
 
     .section-label {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: #DE6D86;
       margin-bottom: 12px;
     }
@@ -77,7 +78,7 @@
       text-align: center;
       cursor: pointer;
       border: 2px dashed #FFCAD4;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       transition: all 0.2s;
     }
 
@@ -85,51 +86,92 @@
       background: #FFE8ED;
     }
 
+    .upload-title {
+      font-weight: 700;
+      color: #C25E78;
+      margin-bottom: 6px;
+    }
+
+    .upload-tip {
+      font-size: 12px;
+      color: #D9869C;
+      line-height: 1.5;
+    }
+
     .preview-img {
       max-width: 100%;
       max-height: 180px;
       border-radius: 16px;
       margin-top: 10px;
+      object-fit: cover;
     }
 
-    .btn-pink {
-      background: #F25E7A;
-      border: none;
-      border-radius: 60px;
-      padding: 14px;
-      width: 100%;
-      font-weight: bold;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 12px;
-      transition: 0.2s;
+    .wardrobe-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
     }
 
-    .btn-pink:active {
-      transform: scale(0.97);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid #F9B8C4;
-      color: #E96A85;
-      box-shadow: none;
-    }
-
-    .result-area {
-      background: #FFF0F3;
-      border-radius: 24px;
-      padding: 20px;
-      margin-top: 20px;
-      text-align: center;
+    .wardrobe-list::-webkit-scrollbar {
       display: none;
     }
 
-    .result-img {
-      max-width: 100%;
+    .wardrobe-choice {
+      flex: 0 0 108px;
+      border: 1.5px solid #FFD5DE;
+      background: #FFF8FA;
       border-radius: 20px;
-      margin-top: 12px;
+      padding: 8px;
+      cursor: pointer;
+      color: #8B5A68;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .wardrobe-choice.active {
+      border-color: #F25E7A;
+      box-shadow: 0 0 0 2px #FFE1E8;
+      background: #FFF0F3;
+    }
+
+    .wardrobe-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #FFEAF0;
+      margin-bottom: 8px;
+    }
+
+    .wardrobe-choice-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 32px;
+    }
+
+    .wardrobe-choice-meta {
+      font-size: 11px;
+      color: #D9869C;
+      margin-top: 4px;
+    }
+
+    .wardrobe-empty {
+      width: 100%;
+      background: #FFF8FA;
+      border: 1px solid #FFE3E8;
+      border-radius: 20px;
+      padding: 14px;
+      font-size: 13px;
+      color: #C2768A;
+      line-height: 1.6;
     }
 
     .type-options {
@@ -157,6 +199,51 @@
       border-color: #F25E7A;
     }
 
+    .btn-pink {
+      background: #F25E7A;
+      border: none;
+      border-radius: 60px;
+      padding: 14px;
+      width: 100%;
+      font-weight: bold;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: 0.2s;
+    }
+
+    .btn-pink:active {
+      transform: scale(0.97);
+    }
+
+    .btn-pink:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #F9B8C4;
+      color: #E96A85;
+      box-shadow: none;
+    }
+
+    .result-area {
+      background: #FFF0F3;
+      border-radius: 24px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .result-img {
+      max-width: 100%;
+      border-radius: 20px;
+      margin-top: 12px;
+    }
+
     .status-text {
       font-size: 13px;
       color: #D9869C;
@@ -170,12 +257,6 @@
       text-align: center;
     }
 
-    .btn-pink:disabled {
-      cursor: not-allowed;
-      opacity: 0.72;
-    }
-
-    /* 使用示例教程区域 */
     .tutorial-section {
       background: linear-gradient(135deg, #FFF5F0, #FFF0F3);
       border-radius: 28px;
@@ -228,9 +309,7 @@
       margin-top: 16px;
       font-size: 13px;
       color: #E25C78;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      line-height: 1.5;
     }
 
     .example-btn {
@@ -280,6 +359,8 @@
       border-top: 2px solid #F25E7A;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
     }
 
     @keyframes spin {
@@ -291,82 +372,84 @@
 <body>
 <div class="header">
   <button class="back-btn" onclick="window.location.href='index.html'">←</button>
-  <div class="page-title">🤖 AI写真 · 虚拟试穿</div>
+  <div class="page-title">🤖 AI写真 · 虚拟试衣</div>
   <div style="width: 40px;"></div>
 </div>
 
 <div class="content">
-  <!-- 使用教程区域 -->
   <div class="tutorial-section" id="tutorialSection">
     <div class="tutorial-title">
-      <span>📖</span> 如何使用AI虚拟试穿？
+      <span>📌</span> 如何使用 AI 虚拟试衣？
     </div>
     <div class="step-list">
       <div class="step-item">
         <div class="step-number">1</div>
-        <div>点击上方区域，上传你的【人物照片】</div>
+        <div>上传一张清晰的人物照片</div>
       </div>
       <div class="step-item">
         <div class="step-number">2</div>
-        <div>点击下方区域，上传你想试穿的【衣服照片】</div>
+        <div>上传衣服图片，或直接从衣橱选择已保存单品</div>
       </div>
       <div class="step-item">
         <div class="step-number">3</div>
-        <div>选择上装/下装/连衣裙类型</div>
+        <div>确认上装、下装或连衣裙类型</div>
       </div>
       <div class="step-item">
         <div class="step-number">4</div>
-        <div>点击生成并等待AI处理结果</div>
+        <div>点击生成，完成后下载结果图到本地</div>
       </div>
     </div>
     <div class="example-hint">
-      💡 小贴士：人物照片建议正面站立、光线充足，效果更好哦！
+      小贴士：人物照片建议正面站立、光线充足；衣服图片尽量主体完整、背景干净。
     </div>
-    <button class="example-btn" id="exampleGuideBtn">✨ 点击这里，查看上传建议</button>
+    <button class="example-btn" id="exampleGuideBtn">查看上传建议</button>
   </div>
 
-  <!-- 主要试穿功能卡片 -->
   <div class="tryon-card">
-    <div class="section-label">📸 步骤1：上传你的照片</div>
+    <div class="section-label">步骤 1：上传人物图</div>
     <div class="upload-area" id="personUpload">
-      <div>👤 点击上传人物照片</div>
-      <div style="font-size:12px; color:#D9869C;">建议：正面站立、光线充足</div>
-      <img id="personPreview" class="preview-img" style="display:none;">
+      <div class="upload-title" id="personUploadTitle">👤 点击上传人物照片</div>
+      <div class="upload-tip">建议正面站立、全身或半身清晰</div>
+      <img id="personPreview" class="preview-img" style="display:none;" alt="人物预览">
     </div>
     <input type="file" id="personFile" accept="image/*" style="display:none;">
 
-    <div class="section-label" style="margin-top: 10px;">👗 步骤2：选择想要试穿的衣服</div>
+    <div class="section-label" style="margin-top: 10px;">步骤 2：上传衣服图</div>
     <div class="upload-area" id="clothUpload">
-      <div>👚 点击上传衣服照片</div>
-      <div style="font-size:12px; color:#D9869C;">平铺图或模特图均可</div>
-      <img id="clothPreview" class="preview-img" style="display:none;">
+      <div class="upload-title" id="clothUploadTitle">👚 点击上传衣服照片</div>
+      <div class="upload-tip">平铺图或模特图均可</div>
+      <img id="clothPreview" class="preview-img" style="display:none;" alt="衣服预览">
     </div>
     <input type="file" id="clothFile" accept="image/*" style="display:none;">
 
-    <div class="section-label" style="margin-top: 10px;">🧩 步骤3：选择服装类型</div>
+    <div class="section-label" style="margin-top: 10px;">也可以从衣橱选择</div>
+    <div class="wardrobe-list" id="wardrobeList">
+      <div class="wardrobe-empty">正在读取衣橱...</div>
+    </div>
+
+    <div class="section-label" style="margin-top: 10px;">步骤 3：确认服装类型</div>
     <div class="type-options" id="clothTypeOptions">
       <button type="button" class="type-option active" data-type="top">上装</button>
       <button type="button" class="type-option" data-type="bottom">下装</button>
       <button type="button" class="type-option" data-type="dress">连衣裙</button>
     </div>
 
-    <button class="btn-pink" id="generateBtn">✨ AI 生成试穿效果</button>
+    <button class="btn-pink" id="generateBtn">✨ AI 生成试衣效果</button>
   </div>
 
-  <!-- 结果显示区域 -->
   <div class="result-area" id="resultArea">
-    <div class="section-label">✨ AI 生成结果</div>
-    <img id="resultImg" class="result-img">
+    <div class="section-label">AI 生成结果</div>
+    <img id="resultImg" class="result-img" alt="试衣结果">
     <div class="status-text" id="resultNote"></div>
-    <a class="btn-pink btn-outline download-btn" id="downloadBtn" download>⬇️ 下载结果图</a>
-    <button class="btn-pink btn-outline" id="retryBtn">🔄 重新试穿</button>
+    <a class="btn-pink btn-outline download-btn" id="downloadBtn" download>下载结果图</a>
+    <button class="btn-pink btn-outline" id="retryBtn">重新试衣</button>
   </div>
 
   <div class="tryon-card">
-    <div class="section-label">💡 关于AI虚拟试穿</div>
-    <p style="font-size:13px; color:#B87A89; line-height:1.5;">
-      本功能基于AI图像合成技术，通过智能识别将您选择的衣物贴合到您的照片上。
-      支持任意衣物的试穿效果预览，帮助您在线找到最适合的穿搭！
+    <div class="section-label">关于 AI 虚拟试衣</div>
+    <p style="font-size:13px; color:#B87A89; line-height:1.6;">
+      本功能会把人物图和服装图上传到 OSS，再调用阿里云百炼 aitryon-plus 创建试衣任务。
+      生成成功后，点击下载即可把结果图保存到你的本地设备。
     </p>
   </div>
 </div>

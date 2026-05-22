@@ -2,7 +2,7 @@ import requests
 from flask import Blueprint, Response, current_app, jsonify, request, stream_with_context
 
 from app.extensions import db
-from app.models import TryonTask
+from app.models import TryonTask, WardrobeItem
 from app.services.bailian_tryon_service import create_tryon_task, query_tryon_task
 from app.services.oss_service import upload_image_to_oss
 from app.utils.file_validate import validate_image_file
@@ -32,19 +32,37 @@ def create_tryon():
     garment_file = request.files.get("garment_image")
     cloth_type = request.form.get("cloth_type", "").strip()
     user_account = request.form.get("user_account", "").strip() or None
+    wardrobe_item_id = request.form.get("wardrobe_item_id", "").strip()
 
     try:
         validate_image_file(person_file, label="人物图片", max_mb=current_app.config["MAX_IMAGE_MB"])
-        validate_image_file(garment_file, label="衣服图片", max_mb=current_app.config["MAX_IMAGE_MB"])
+        if not wardrobe_item_id:
+            validate_image_file(garment_file, label="衣服图片", max_mb=current_app.config["MAX_IMAGE_MB"])
     except ValueError as exc:
         return _json_error(str(exc), 400)
+
+    wardrobe_item = None
+    if wardrobe_item_id:
+        try:
+            wardrobe_item = db.session.get(WardrobeItem, int(wardrobe_item_id))
+        except ValueError:
+            wardrobe_item = None
+        if not wardrobe_item:
+            return _json_error("衣橱单品不存在", 404)
+        if wardrobe_item.user_account and wardrobe_item.user_account != user_account:
+            return _json_error("只能使用自己的衣橱单品", 403)
+        cloth_type = cloth_type or wardrobe_item.category
 
     if cloth_type not in VALID_CLOTH_TYPES:
         return _json_error("服装类型只能选择 top、bottom 或 dress", 400)
 
     try:
         person_oss_url = upload_image_to_oss(person_file, "persons")
-        garment_oss_url = upload_image_to_oss(garment_file, "garments")
+        garment_oss_url = (
+            wardrobe_item.image_oss_url
+            if wardrobe_item
+            else upload_image_to_oss(garment_file, "garments")
+        )
         remote_task = create_tryon_task(person_oss_url, garment_oss_url, cloth_type)
     except Exception as exc:
         return _json_error(str(exc), 502)

@@ -16,6 +16,9 @@ AI Match 是一个粉白圆角移动端风格的 AI 穿搭前端项目，当前�
 - 任务成功后展示模型生成图。
 - 结果图通过后端下载代理保存到用户本地。
 - SQLite 保存试衣任务记录。
+- 上传页已接入后端衣橱，衣服图片上传 OSS 后保存为衣橱单品。
+- 我的衣橱页已接入后端列表和删除接口。
+- AI 虚拟试衣页支持直接选择衣橱单品生成试衣效果。
 - 首页核心入口已按核心功能、辅助功能、实验功能分组。
 - AI 试衣历史页已接入后端任务记录。
 
@@ -60,6 +63,9 @@ ai-match/
       css/
       js/
         tryon-page.js
+        tryon-history-page.js
+        wardrobe-page.js
+        wardrobe-upload-page.js
       images/
   backend/
     app/
@@ -179,7 +185,8 @@ POST /api/tryon
 表单字段：
 
 - `person_image`：人物图片。
-- `garment_image`：衣服图片。
+- `garment_image`：衣服图片；选择衣橱单品时不需要传。
+- `wardrobe_item_id`：衣橱单品 ID；与 `garment_image` 二选一。
 - `cloth_type`：服装类型，支持 `top`、`bottom`、`dress`。
 - `user_account`：当前演示用户账号，可选。
 
@@ -201,10 +208,38 @@ GET /api/tryon/history?user_account=xxx&limit=30
 GET /api/tryon/{task_id}/download
 ```
 
+## 衣橱接口
+
+创建衣橱单品：
+
+```http
+POST /api/wardrobe/items
+```
+
+表单字段：
+
+- `garment_image`：衣服图片。
+- `item_name`：单品名称。
+- `category`：服装类型，支持 `top`、`bottom`、`dress`。
+- `tags`：JSON 字符串数组，例如 `["通勤","粉白"]`。
+- `user_account`：当前演示用户账号。
+
+查询衣橱：
+
+```http
+GET /api/wardrobe/items?user_account=xxx
+```
+
+删除衣橱单品：
+
+```http
+DELETE /api/wardrobe/items/{item_id}?user_account=xxx
+```
+
 ## 图片存储说明
 
 - 人物图片上传到阿里云 OSS。
-- 衣服图片上传到阿里云 OSS。
+- 衣服图片上传到阿里云 OSS，包括手动试衣上传图和衣橱单品图。
 - 模型生成结果图不上传 OSS。
 - 模型生成结果图不保存到后端目录。
 - 用户点击下载按钮后，结果图保存到用户本地。
@@ -229,7 +264,7 @@ python -m pytest -q
 
 - 后端真实用户登录。
 - 试衣历史页面接入数据库。
-- 衣橱页面接入数据库。
+- 衣橱标签编辑和批量管理。
 - 结果图转存 OSS。
 - 用户额度和任务队列。
 - 管理后台和内容审核。

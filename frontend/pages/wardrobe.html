@@ -110,9 +110,44 @@
       background: #FFF2F5;
       border-radius: 20px;
       padding: 12px;
-      width: calc(33% - 8px);
+      width: calc(50% - 6px);
       text-align: center;
       font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clothes-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #FFEAF0;
+      margin-bottom: 8px;
+    }
+
+    .clothes-name {
+      color: #7F4F5F;
+      font-weight: 700;
+      line-height: 1.4;
+      min-height: 36px;
+    }
+
+    .clothes-meta {
+      color: #C2768A;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .delete-clothes {
+      border: none;
+      background: #FFE4EA;
+      color: #E25C78;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      margin-top: 8px;
+      cursor: pointer;
     }
 
     .empty-area {
@@ -373,22 +408,18 @@
 <div id="wardrobePanel" class="panel active-panel">
   <div class="wardrobe-stats">
     <div class="stat-row">
-      <span>📦 共 <span id="totalCount">3</span> 件衣服</span>
+      <span>📦 共 <span id="totalCount">0</span> 件衣服</span>
       <span style="color:#F25E7A;">查看衣橱统计 &gt;</span>
     </div>
-    <div class="category-row">
-      <span class="category-tag">上装(1)</span>
-      <span class="category-tag">下装(1)</span>
-      <span class="category-tag">连衣裙(1)</span>
-      <span class="category-tag">鞋子(0)</span>
-      <span class="category-tag">包包(0)</span>
+    <div class="category-row" id="categoryStats">
+      <span class="category-tag">上装(0)</span>
+      <span class="category-tag">下装(0)</span>
+      <span class="category-tag">连衣裙(0)</span>
     </div>
   </div>
 
-  <div class="clothes-grid">
-    <div class="clothes-item">🌸 粉白格纹西装</div>
-    <div class="clothes-item">🥛 奶油阔腿裤</div>
-    <div class="clothes-item">🎀 珍珠手提包</div>
+  <div class="clothes-grid" id="wardrobeGrid">
+    <div class="empty-area" style="width:100%;">正在读取衣橱...</div>
   </div>
 
   <div class="empty-area">
@@ -412,13 +443,15 @@
   <button class="nav-item active" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
 </div>
 
+<script src="../assets/js/wardrobe-page.js"></script>
 <script>
   // 检查登录
   if (!localStorage.getItem("lookie_current_user")) {
     window.location.href = "login.html";
   }
   const currentUser = JSON.parse(localStorage.getItem("lookie_current_user"));
-  document.getElementById('userNickname').innerText = currentUser.nickname;
+  const currentUserName = currentUser.nickname || currentUser.account || '我';
+  document.getElementById('userNickname').innerText = currentUserName;
 
   // 格式化时间
   function formatTime(timestamp) {
@@ -465,8 +498,8 @@
     const newComment = {
       id: Date.now().toString(),
       userId: currentUser.account,
-      userName: currentUser.nickname,
-      userAvatar: currentUser.nickname.charAt(0),
+      userName: currentUserName,
+      userAvatar: currentUserName.charAt(0),
       text: commentText.trim(),
       timestamp: Date.now()
     };

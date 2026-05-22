@@ -118,6 +118,30 @@
       color: white;
     }
 
+    .category-select {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .category-option {
+      background: #FFF1F3;
+      border: 1.5px solid #FFD5DE;
+      color: #C25E78;
+      padding: 10px 8px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .category-option.selected {
+      background: #F25E7A;
+      color: white;
+      border-color: #F25E7A;
+    }
+
     .success-message {
       background: #E8F5E9;
       color: #4CAF50;
@@ -185,6 +209,15 @@
     <input type="text" id="descInput" class="desc-input" placeholder="给这套穿搭起个名字～ (例如：春日粉白约会look)">
 
     <div style="text-align: left;">
+      <div style="font-size:13px; color:#C2768A; margin-bottom: 8px;">👗 选择服装类型</div>
+      <div class="category-select" id="categorySelect">
+        <button type="button" class="category-option selected" data-category="top">上装</button>
+        <button type="button" class="category-option" data-category="bottom">下装</button>
+        <button type="button" class="category-option" data-category="dress">连衣裙</button>
+      </div>
+    </div>
+
+    <div style="text-align: left;">
       <div style="font-size:13px; color:#C2768A; margin-bottom: 8px;">🏷️ 添加标签</div>
       <div class="tag-select" id="tagSelect">
         <span class="tag-option" data-tag="通勤">#通勤</span>
@@ -197,7 +230,7 @@
     </div>
 
     <button class="btn-pink" id="triggerUploadBtn">+ 选择图片</button>
-    <button class="btn-pink btn-outline" id="savePostBtn" style="display: none;">💾 发布到圈子</button>
+    <button class="btn-pink btn-outline" id="saveWardrobeBtn" style="display: none;">💾 保存到衣橱</button>
     <button class="btn-pink btn-outline" id="fakeAIBtn" onclick="window.location.href='ai-match.html'">✨ AI 智能搭配推荐</button>
     <div id="uploadMessage" style="margin-top: 16px; font-size:13px;"></div>
   </div>
@@ -220,116 +253,6 @@
   <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
 </div>
 
-<script>
-  // 检查登录状态
-  if (!localStorage.getItem("lookie_current_user")) {
-    window.location.href = "login.html";
-  }
-  const currentUser = JSON.parse(localStorage.getItem("lookie_current_user"));
-  const userAccount = currentUser.account;
-  const userNickname = currentUser.nickname;
-
-  let currentImageData = null;
-  let selectedTags = [];
-
-  // 标签选择
-  document.querySelectorAll('.tag-option').forEach(tag => {
-    tag.addEventListener('click', () => {
-      const tagValue = tag.getAttribute('data-tag');
-      if (tag.classList.contains('selected')) {
-        tag.classList.remove('selected');
-        selectedTags = selectedTags.filter(t => t !== tagValue);
-      } else {
-        tag.classList.add('selected');
-        selectedTags.push(tagValue);
-      }
-    });
-  });
-
-  // 保存动态到圈子
-  function saveToCircle(imageData, description, tags) {
-    const allPosts = localStorage.getItem("lookie_circle_posts");
-    let posts = allPosts ? JSON.parse(allPosts) : [];
-
-    const newPost = {
-      id: Date.now().toString(),
-      userAccount: userAccount,
-      userNickname: userNickname,
-      userAvatar: userNickname.charAt(0),
-      imageData: imageData,
-      description: description || '我的穿搭记录',
-      tags: tags,
-      likes: 0,
-      comments: 0,
-      timestamp: Date.now(),
-      timeAgo: '刚刚'
-    };
-
-    posts.unshift(newPost); // 最新在前面
-    localStorage.setItem("lookie_circle_posts", JSON.stringify(posts));
-
-    const msgDiv = document.getElementById('uploadMessage');
-    msgDiv.innerHTML = '<div class="success-message">✅ 发布成功！快去「圈子」查看你的动态～</div>';
-    document.getElementById('savePostBtn').style.display = "none";
-
-    // 3秒后清除提示
-    setTimeout(() => {
-      if (msgDiv.innerHTML.includes('发布成功')) {
-        msgDiv.innerHTML = '';
-      }
-    }, 3000);
-  }
-
-  const fileInput = document.getElementById('imageUpload');
-  const previewArea = document.getElementById('previewArea');
-  const msgDiv = document.getElementById('uploadMessage');
-  const descInput = document.getElementById('descInput');
-  const saveBtn = document.getElementById('savePostBtn');
-
-  document.getElementById('triggerUploadBtn').addEventListener('click', () => {
-    fileInput.click();
-  });
-
-  fileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = function (event) {
-        currentImageData = event.target.result;
-        previewArea.innerHTML = `<img src="${currentImageData}" class="preview-image">`;
-        msgDiv.innerHTML = '✅ 图片已选择，填写描述后点击「发布到圈子」';
-        saveBtn.style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    }
-  });
-
-  // 发布按钮
-  saveBtn.addEventListener('click', () => {
-    if (!currentImageData) {
-      msgDiv.innerHTML = '<div style="color:#E25C78;">⚠️ 请先上传图片</div>';
-      return;
-    }
-    const description = descInput.value.trim();
-    if (!description) {
-      msgDiv.innerHTML = '<div style="color:#E25C78;">⚠️ 请填写穿搭描述</div>';
-      return;
-    }
-    saveToCircle(currentImageData, description, selectedTags);
-
-    // 清空表单
-    setTimeout(() => {
-      previewArea.innerHTML = '🖼️ 点击上传图片<br>支持 JPG/PNG';
-      descInput.value = '';
-      selectedTags = [];
-      document.querySelectorAll('.tag-option').forEach(t => t.classList.remove('selected'));
-      currentImageData = null;
-    }, 1000);
-  });
-
-  document.getElementById('fakeAIBtn').addEventListener('click', () => {
-    msgDiv.innerHTML = '✨ AI 为你搭配：白色法式衬衫 + 粉色伞裙 + 珍珠腋下包 💕';
-  });
-</script>
+<script src="../assets/js/wardrobe-upload-page.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 import io
 
 from app.extensions import db
-from app.models import TryonTask
+from app.models import TryonTask, WardrobeItem
 
 
 def image_tuple(name):
@@ -145,3 +145,69 @@ def test_list_tryon_history_filters_by_user_and_orders_newest_first(client, app)
     assert body["items"][0]["error_message"] == "图片不够清晰"
     assert "created_at" in body["items"][0]
     assert "person_oss_url" not in body["items"][0]
+
+
+def test_create_tryon_task_can_use_wardrobe_item(client, monkeypatch, app):
+    item = WardrobeItem(
+        user_account="demo",
+        item_name="粉色连衣裙",
+        category="dress",
+        image_oss_url="https://oss.example/wardrobe-dress.png",
+    )
+    db.session.add(item)
+    db.session.commit()
+
+    monkeypatch.setattr(
+        "app.routes.tryon_routes.upload_image_to_oss",
+        lambda file, folder: f"https://oss.example/{folder}.png",
+    )
+
+    captured = {}
+
+    def fake_create_tryon_task(person_url, garment_url, cloth_type):
+        captured["person_url"] = person_url
+        captured["garment_url"] = garment_url
+        captured["cloth_type"] = cloth_type
+        return {"task_id": "task-wardrobe", "status": "PENDING"}
+
+    monkeypatch.setattr("app.routes.tryon_routes.create_tryon_task", fake_create_tryon_task)
+
+    response = client.post(
+        "/api/tryon",
+        data={
+            "person_image": image_tuple("person.png"),
+            "wardrobe_item_id": str(item.id),
+            "user_account": "demo",
+        },
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 201
+    assert response.get_json()["task_id"] == "task-wardrobe"
+    assert captured["person_url"] == "https://oss.example/persons.png"
+    assert captured["garment_url"] == "https://oss.example/wardrobe-dress.png"
+    assert captured["cloth_type"] == "dress"
+
+
+def test_create_tryon_task_rejects_other_users_wardrobe_item(client, app):
+    item = WardrobeItem(
+        user_account="demo",
+        item_name="粉色连衣裙",
+        category="dress",
+        image_oss_url="https://oss.example/wardrobe-dress.png",
+    )
+    db.session.add(item)
+    db.session.commit()
+
+    response = client.post(
+        "/api/tryon",
+        data={
+            "person_image": image_tuple("person.png"),
+            "wardrobe_item_id": str(item.id),
+            "user_account": "other",
+        },
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 403
+    assert "只能使用自己的衣橱单品" in response.get_json()["error"]

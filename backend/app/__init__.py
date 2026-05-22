@@ -18,6 +18,8 @@ def create_app(test_config=None):
     )
 
     from app.routes.tryon_routes import tryon_bp
+    from app.routes.wardrobe_routes import wardrobe_bp
 
     app.register_blueprint(tryon_bp, url_prefix="/api")
+    app.register_blueprint(wardrobe_bp, url_prefix="/api")
     return app

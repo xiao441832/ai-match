@@ -88,5 +88,18 @@ http://127.0.0.1:8000/pages/aiportrait.html
 7. 等待任务状态变为成功。
 8. 查看结果图并点击下载保存到本地。
 9. 打开 `http://127.0.0.1:8000/pages/history.html` 查看 AI 试衣历史。
+10. 打开 `http://127.0.0.1:8000/pages/upload.html` 上传衣服到衣橱。
+11. 打开 `http://127.0.0.1:8000/pages/wardrobe.html` 查看或删除衣橱单品。
+12. 回到 AI 写真虚拟试穿页，可以直接从衣橱选择单品生成试衣效果。
 
 生成结果图不会上传 OSS，也不会保存到后端目录。
+
+## 8. 接口清单
+
+- `POST /api/tryon`：创建试衣任务，支持上传 `garment_image` 或传入 `wardrobe_item_id`。
+- `GET /api/tryon/{task_id}`：查询试衣任务状态。
+- `GET /api/tryon/history?user_account=xxx&limit=30`：查询当前用户试衣历史。
+- `GET /api/tryon/{task_id}/download`：下载成功任务的结果图到本地。
+- `POST /api/wardrobe/items`：上传衣服图片到 OSS 并保存衣橱单品。
+- `GET /api/wardrobe/items?user_account=xxx`：查询当前用户衣橱。
+- `DELETE /api/wardrobe/items/{item_id}?user_account=xxx`：删除当前用户衣橱单品。

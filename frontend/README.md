@@ -22,6 +22,9 @@ frontend/
     css/
     js/
       tryon-page.js
+      tryon-history-page.js
+      wardrobe-page.js
+      wardrobe-upload-page.js
     images/
 ```
 
@@ -48,3 +51,6 @@ http://127.0.0.1:8000/pages/aiportrait.html
 - 当前页面仍保持原来的粉白圆角移动端风格。
 - 首页入口按核心功能、辅助功能、实验功能分组。
 - `history.html` 读取后端试衣任务历史，不再使用本地模拟历史。
+- `upload.html` 调用后端保存衣橱单品，图片由后端上传 OSS。
+- `wardrobe.html` 读取后端衣橱列表，并支持删除当前用户单品。
+- `aiportrait.html` 支持上传衣服图，也支持从衣橱直接选择单品试衣。
