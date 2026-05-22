@@ -97,20 +97,47 @@
       cursor: pointer;
     }
 
+    .feature-section {
+      margin: 20px 20px;
+      background: white;
+      padding: 18px 14px;
+      border-radius: 32px;
+      border: 1px solid #FFE8EC;
+    }
+
+    .feature-section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #F25E7A;
+      margin: 0 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feature-section-title span {
+      color: #C58A9B;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
     .feature-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin: 24px 20px;
-      background: white;
-      padding: 20px 12px;
-      border-radius: 36px;
-      border: 1px solid #FFE8EC;
     }
 
     .feature-item {
       text-align: center;
       cursor: pointer;
+      border-radius: 22px;
+      padding: 10px 4px;
+      transition: 0.2s;
+    }
+
+    .feature-item:active {
+      transform: scale(0.97);
+      background: #FFF4F7;
     }
 
     .feature-icon {
@@ -341,38 +368,57 @@
   <div class="upload-btn" onclick="window.location.href='upload.html'">+ 去上传</div>
 </div>
 
-<div class="feature-grid">
-  <div class="feature-item" onclick="window.location.href='history.html'">
-    <div class="feature-icon">📔</div>
-    <div class="feature-name">穿搭日记</div>
+<div class="feature-section">
+  <div class="feature-section-title">核心功能 <span>先把试衣闭环用顺</span></div>
+  <div class="feature-grid">
+    <div class="feature-item" onclick="window.location.href='aiportrait.html'">
+      <div class="feature-icon">👗</div>
+      <div class="feature-name">AI虚拟试衣</div>
+    </div>
+    <div class="feature-item" onclick="window.location.href='upload.html'">
+      <div class="feature-icon">👚</div>
+      <div class="feature-name">我的衣橱</div>
+    </div>
+    <div class="feature-item" onclick="window.location.href='history.html'">
+      <div class="feature-icon">📔</div>
+      <div class="feature-name">试衣历史</div>
+    </div>
   </div>
-  <div class="feature-item" onclick="window.location.href='colortest.html'">
-    <div class="feature-icon">📊</div>
-    <div class="feature-name">穿搭测试</div>
+</div>
+
+<div class="feature-section">
+  <div class="feature-section-title">辅助功能 <span>让搭配更有方向</span></div>
+  <div class="feature-grid">
+    <div class="feature-item" onclick="window.location.href='ai-match.html'">
+      <div class="feature-icon">🎨</div>
+      <div class="feature-name">智能搭配</div>
+    </div>
+    <div class="feature-item" onclick="window.location.href='colortest.html'">
+      <div class="feature-icon">📊</div>
+      <div class="feature-name">穿搭测试</div>
+    </div>
+    <div class="feature-item" onclick="showFavorites()">
+      <div class="feature-icon">❤️</div>
+      <div class="feature-name">我的收藏</div>
+    </div>
   </div>
-  <div class="feature-item" onclick="window.location.href='aiportrait.html'">
-    <div class="feature-icon">👗</div>
-    <div class="feature-name">自由试穿</div>
-  </div>
-  <div class="feature-item" onclick="window.location.href='hair.html'">
-    <div class="feature-icon">💇</div>
-    <div class="feature-name">发型发色</div>
-  </div>
-  <div class="feature-item" onclick="window.location.href='aiportrait.html'">
-    <div class="feature-icon">🤖</div>
-    <div class="feature-name">AI写真</div>
-  </div>
-  <div class="feature-item" onclick="window.location.href='ai-match.html'">
-    <div class="feature-icon">🎨</div>
-    <div class="feature-name">智能搭配</div>
-  </div>
-  <div class="feature-item" onclick="window.location.href='photosearch.html'">
-    <div class="feature-icon">📸</div>
-    <div class="feature-name">拍照识衣</div>
-  </div>
-  <div class="feature-item" onclick="showFavorites()">
-    <div class="feature-icon">❤️</div>
-    <div class="feature-name">我的收藏</div>
+</div>
+
+<div class="feature-section">
+  <div class="feature-section-title">实验功能 <span>后续慢慢增强</span></div>
+  <div class="feature-grid">
+    <div class="feature-item" onclick="window.location.href='aiportrait.html'">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-name">AI试衣写真</div>
+    </div>
+    <div class="feature-item" onclick="window.location.href='hair.html'">
+      <div class="feature-icon">💇</div>
+      <div class="feature-name">发型发色</div>
+    </div>
+    <div class="feature-item" onclick="window.location.href='photosearch.html'">
+      <div class="feature-icon">📸</div>
+      <div class="feature-name">拍照识衣</div>
+    </div>
   </div>
 </div>
 
@@ -429,7 +475,8 @@
     window.location.href = "login.html";
   }
   const user = JSON.parse(currentUser);
-  document.getElementById("userNameDisplay").innerHTML = `👋 你好，${user.nickname}`;
+  const displayName = user.nickname || user.account || '朋友';
+  document.getElementById("userNameDisplay").innerHTML = `👋 你好，${displayName}`;
 
   // 退出登录
   document.getElementById("logoutBtn").addEventListener("click", function() {

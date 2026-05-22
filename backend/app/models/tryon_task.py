@@ -7,6 +7,14 @@ def utc_now():
     return datetime.now(timezone.utc)
 
 
+def format_datetime(value):
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.isoformat()
+
+
 class TryonTask(db.Model):
     __tablename__ = "tryon_tasks"
 
@@ -34,4 +42,6 @@ class TryonTask(db.Model):
             "result_source_url": self.result_source_url,
             "error_message": self.error_message,
             "cloth_type": self.cloth_type,
+            "created_at": format_datetime(self.created_at),
+            "updated_at": format_datetime(self.updated_at),
         }

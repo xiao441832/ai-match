@@ -104,3 +104,44 @@ def test_download_requires_succeeded_task(client, app):
     response = client.get("/api/tryon/task-003/download")
 
     assert response.status_code == 409
+
+
+def test_list_tryon_history_filters_by_user_and_orders_newest_first(client, app):
+    old_task = TryonTask(
+        user_account="demo",
+        bailian_task_id="task-old",
+        cloth_type="top",
+        person_oss_url="https://oss.example/person-old.png",
+        garment_oss_url="https://oss.example/top-old.png",
+        status="SUCCEEDED",
+        result_source_url="https://result.example/old.png",
+    )
+    new_task = TryonTask(
+        user_account="demo",
+        bailian_task_id="task-new",
+        cloth_type="dress",
+        person_oss_url="https://oss.example/person-new.png",
+        garment_oss_url="https://oss.example/dress-new.png",
+        status="FAILED",
+        error_message="图片不够清晰",
+    )
+    other_task = TryonTask(
+        user_account="other",
+        bailian_task_id="task-other",
+        cloth_type="bottom",
+        person_oss_url="https://oss.example/person-other.png",
+        garment_oss_url="https://oss.example/bottom-other.png",
+        status="SUCCEEDED",
+    )
+    db.session.add_all([old_task, new_task, other_task])
+    db.session.commit()
+
+    response = client.get("/api/tryon/history?user_account=demo&limit=10")
+
+    assert response.status_code == 200
+    body = response.get_json()
+    task_ids = [item["task_id"] for item in body["items"]]
+    assert task_ids == ["task-new", "task-old"]
+    assert body["items"][0]["error_message"] == "图片不够清晰"
+    assert "created_at" in body["items"][0]
+    assert "person_oss_url" not in body["items"][0]

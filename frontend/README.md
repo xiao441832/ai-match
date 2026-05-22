@@ -46,3 +46,5 @@ http://127.0.0.1:8000/pages/aiportrait.html
 - 图片资源后续放在 `frontend/assets/images/`。
 - API Key、OSS 密钥、百炼密钥不能写入前端。
 - 当前页面仍保持原来的粉白圆角移动端风格。
+- 首页入口按核心功能、辅助功能、实验功能分组。
+- `history.html` 读取后端试衣任务历史，不再使用本地模拟历史。

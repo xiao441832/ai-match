@@ -17,6 +17,15 @@ def _json_error(message, status_code):
     return jsonify({"error": message}), status_code
 
 
+def _history_limit():
+    raw_limit = request.args.get("limit", "30")
+    try:
+        limit = int(raw_limit)
+    except ValueError:
+        limit = 30
+    return max(1, min(limit, 100))
+
+
 @tryon_bp.post("/tryon")
 def create_tryon():
     person_file = request.files.get("person_image")
@@ -52,6 +61,22 @@ def create_tryon():
     db.session.commit()
 
     return jsonify({"task_id": task.bailian_task_id, "status": task.status}), 201
+
+
+@tryon_bp.get("/tryon/history")
+def list_tryon_history():
+    user_account = request.args.get("user_account", "").strip()
+    query = TryonTask.query
+    if user_account:
+        query = query.filter_by(user_account=user_account)
+
+    tasks = (
+        query.order_by(TryonTask.created_at.desc(), TryonTask.id.desc())
+        .limit(_history_limit())
+        .all()
+    )
+
+    return jsonify({"items": [task.to_dict() for task in tasks]})
 
 
 @tryon_bp.get("/tryon/<task_id>")

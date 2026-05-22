@@ -16,6 +16,8 @@ AI Match 是一个粉白圆角移动端风格的 AI 穿搭前端项目，当前�
 - 任务成功后展示模型生成图。
 - 结果图通过后端下载代理保存到用户本地。
 - SQLite 保存试衣任务记录。
+- 首页核心入口已按核心功能、辅助功能、实验功能分组。
+- AI 试衣历史页已接入后端任务记录。
 
 ## 技术栈
 
@@ -185,6 +187,12 @@ POST /api/tryon
 
 ```http
 GET /api/tryon/{task_id}
+```
+
+查询试衣历史：
+
+```http
+GET /api/tryon/history?user_account=xxx&limit=30
 ```
 
 下载结果图：
