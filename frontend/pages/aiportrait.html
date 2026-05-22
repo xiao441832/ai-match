@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>AI写真 · 虚拟试衣 | Lookie</title>
+  <title>AI虚拟试衣 | Lookie</title>
   <style>
     * {
       margin: 0;
@@ -53,6 +53,8 @@
     }
 
     .content {
+      width: min(820px, 100%);
+      margin: 0 auto;
       padding: 20px 18px;
     }
 
@@ -329,14 +331,17 @@
       bottom: 0;
       left: 0;
       right: 0;
-      max-width: 500px;
+      max-width: 760px;
       margin: 0 auto;
       background: rgba(255,255,255,0.96);
       backdrop-filter: blur(20px);
       display: flex;
       justify-content: space-around;
       padding: 12px 24px 20px;
-      border-top: 1px solid #FFD9E1;
+      border: 1px solid #FFD9E1;
+      border-bottom: none;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
     }
 
     .nav-item {
@@ -349,6 +354,12 @@
       cursor: pointer;
       background: none;
       border: none;
+      min-width: 68px;
+    }
+
+    .nav-item.active {
+      color: #F25E7A;
+      font-weight: 800;
     }
 
     .loading-spinner {
@@ -372,7 +383,7 @@
 <body>
 <div class="header">
   <button class="back-btn" onclick="window.location.href='index.html'">←</button>
-  <div class="page-title">🤖 AI写真 · 虚拟试衣</div>
+  <div class="page-title">AI虚拟试衣</div>
   <div style="width: 40px;"></div>
 </div>
 
@@ -455,9 +466,10 @@
 </div>
 
 <div class="bottom-nav">
-  <button class="nav-item" onclick="window.location.href='index.html'">🏠 首页</button>
-  <button class="nav-item" onclick="window.location.href='upload.html'">📤 上传</button>
-  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+  <button class="nav-item active" onclick="window.location.href='./index.html'">🏠<span>首页/试衣</span></button>
+  <button class="nav-item" onclick="window.location.href='./wardrobe.html'">👚<span>衣橱</span></button>
+  <button class="nav-item" onclick="window.location.href='./history.html'">🕘<span>历史</span></button>
+  <button class="nav-item" onclick="window.location.href='./colortest.html'">♡<span>测试</span></button>
 </div>
 
 <script src="../assets/js/tryon-page.js"></script>

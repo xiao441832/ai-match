@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>穿搭测试 · 个人色彩诊断</title>
+  <title>穿搭测试 | Lookie</title>
   <style>
     * {
       margin: 0;
@@ -52,6 +52,8 @@
     }
 
     .content {
+      width: min(760px, 100%);
+      margin: 0 auto;
       padding: 20px 18px;
     }
 
@@ -156,14 +158,17 @@
       bottom: 0;
       left: 0;
       right: 0;
-      max-width: 500px;
+      max-width: 760px;
       margin: 0 auto;
       background: rgba(255,255,255,0.96);
       backdrop-filter: blur(20px);
       display: flex;
       justify-content: space-around;
       padding: 12px 24px 20px;
-      border-top: 1px solid #FFD9E1;
+      border: 1px solid #FFD9E1;
+      border-bottom: none;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
     }
 
     .nav-item {
@@ -176,6 +181,12 @@
       cursor: pointer;
       background: none;
       border: none;
+      min-width: 68px;
+    }
+
+    .nav-item.active {
+      color: #F25E7A;
+      font-weight: 800;
     }
 
     .progress {
@@ -224,16 +235,17 @@
   <div class="test-card">
     <div style="font-size:13px; color:#B87A89; line-height:1.5;">
       💡 什么是个人色彩？<br>
-      韩国流行的四季色彩理论，将适合每个人的颜色分为春、夏、秋、冬四种类型[citation:9]。<br>
+      四季色彩理论会把适合每个人的颜色分为春、夏、秋、冬四种类型。<br>
       通过测试找到最适合你的色系，让穿搭更显白、更有气质！
     </div>
   </div>
 </div>
 
 <div class="bottom-nav">
-  <button class="nav-item" onclick="window.location.href='index.html'">🏠 首页</button>
-  <button class="nav-item" onclick="window.location.href='upload.html'">📤 上传</button>
-  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+  <button class="nav-item" onclick="window.location.href='./index.html'">🏠<span>首页/试衣</span></button>
+  <button class="nav-item" onclick="window.location.href='./wardrobe.html'">👚<span>衣橱</span></button>
+  <button class="nav-item" onclick="window.location.href='./history.html'">🕘<span>历史</span></button>
+  <button class="nav-item active" onclick="window.location.href='./colortest.html'">♡<span>测试</span></button>
 </div>
 
 <script>
@@ -263,28 +275,28 @@
 
   const seasons = {
     spring: { name: "🌸 春季型 · 明亮元气", emoji: "🌸",
-      desc: "你是暖色调的春天色系！适合明亮、温暖的颜色，如珊瑚粉、柠檬黄、浅草绿。[citation:9]",
+      desc: "你是暖色调的春天色系！适合明亮、温暖的颜色，如珊瑚粉、柠檬黄、浅草绿。",
       colors: ["#FFB347", "#FF9E8F", "#C2E0C0", "#FFCC99"],
       hair: "推荐发色：蜜糖棕、亚麻色、奶茶色",
       makeup: "妆容风格：元气蜜桃妆，使用珊瑚色、杏色系",
       representative: "IU、宋慧乔"
     },
     summer: { name: "🎨 夏季型 · 温柔清冷", emoji: "🎨",
-      desc: "你是冷色调的夏天色系！适合柔和的冷色，如雾霾蓝、干枯玫瑰粉、薰衣草紫。[citation:9]",
+      desc: "你是冷色调的夏天色系！适合柔和的冷色，如雾霾蓝、干枯玫瑰粉、薰衣草紫。",
       colors: ["#A8D8EA", "#D8BFD8", "#B0C4DE", "#F0B6C8"],
       hair: "推荐发色：灰棕色、冷棕色、雾感灰",
       makeup: "妆容风格：清冷白开水妆，使用豆沙色、裸粉色",
       representative: "刘亦菲、孙艺珍"
     },
     autumn: { name: "🍂 秋季型 · 浓郁高级", emoji: "🍂",
-      desc: "你是暖色调的秋天色系！适合浓郁的大地色，如咖啡棕、橄榄绿、砖红色、芥末黄。[citation:9]",
+      desc: "你是暖色调的秋天色系！适合浓郁的大地色，如咖啡棕、橄榄绿、砖红色、芥末黄。",
       colors: ["#8B6914", "#CD853F", "#BC8F8F", "#DAA520"],
       hair: "推荐发色：深棕色、巧克力色、红棕色",
       makeup: "妆容风格：轻欧美妆，使用橘棕调、土色系",
       representative: "Jennie、韩韶禧"
     },
     winter: { name: "❄️ 冬季型 · 冷艳大气", emoji: "❄️",
-      desc: "你是冷色调的冬天色系！适合高饱和的冷色，如宝蓝色、酒红色、纯黑、纯白。[citation:9]",
+      desc: "你是冷色调的冬天色系！适合高饱和的冷色，如宝蓝色、酒红色、纯黑、纯白。",
       colors: ["#2F4F4F", "#8B0000", "#4169E1", "#4A4A4A"],
       hair: "推荐发色：黑茶色、蓝黑色、深紫色",
       makeup: "妆容风格：复古红唇妆，使用玫红调、浆果色",

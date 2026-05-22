@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>上传 · 我的衣橱</title>
+  <title>上传衣服到衣橱 | Lookie</title>
   <style>
     * {
       margin: 0;
@@ -12,49 +12,161 @@
     }
 
     body {
-      background: #FFF4F6;
+      min-height: 100vh;
+      background: #FFF5F7;
+      color: #332B31;
       font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      padding-bottom: 80px;
+      padding-bottom: 96px;
     }
 
     .container {
-      padding: 24px 20px;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 22px 18px 0;
+    }
+
+    .header {
+      background: white;
+      border: 1px solid #FFE3EA;
+      border-radius: 30px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-btn {
+      background: #FFE4EA;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #F25E7A;
+      font-size: 20px;
+      cursor: pointer;
+      flex: 0 0 auto;
     }
 
     .page-title {
-      font-size: 28px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 900;
       color: #F25E7A;
-      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .page-desc {
+      color: #9B7782;
+      font-size: 13px;
+      margin-top: 6px;
+      line-height: 1.5;
     }
 
     .upload-card {
       background: white;
-      border-radius: 48px;
-      padding: 28px 24px;
-      text-align: center;
-      border: 2px dashed #FFCAD4;
-      margin: 20px 0;
+      border-radius: 32px;
+      padding: 24px;
+      border: 1px solid #FFE3EA;
+      box-shadow: 0 16px 36px rgba(242, 94, 122, 0.06);
     }
 
     .preview-box {
       background: #FFF1F3;
-      border-radius: 36px;
-      height: 200px;
+      border: 2px dashed #FFCAD4;
+      border-radius: 28px;
+      min-height: 220px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       color: #F591A8;
-      font-weight: 500;
+      font-weight: 800;
       cursor: pointer;
+      text-align: center;
+      line-height: 1.8;
     }
 
     .preview-image {
       max-width: 100%;
-      max-height: 180px;
-      border-radius: 24px;
+      max-height: 200px;
+      border-radius: 22px;
+      object-fit: cover;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .desc-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 22px;
+      border: 1.5px solid #FFD5DE;
+      margin-bottom: 16px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .desc-input:focus {
+      border-color: #F25E7A;
+    }
+
+    .form-block {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      color: #C2768A;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .category-select {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .category-option {
+      background: #FFF1F3;
+      border: 1.5px solid #FFD5DE;
+      color: #C25E78;
+      padding: 11px 8px;
+      border-radius: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .category-option.selected {
+      background: #F25E7A;
+      color: white;
+      border-color: #F25E7A;
+    }
+
+    .tag-select {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag-option {
+      background: #FFE4EA;
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #C25E78;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .tag-option.selected {
+      background: #F25E7A;
+      color: white;
     }
 
     .btn-pink {
@@ -63,7 +175,7 @@
       border-radius: 60px;
       padding: 14px;
       width: 100%;
-      font-weight: bold;
+      font-weight: 800;
       color: white;
       font-size: 16px;
       margin-top: 12px;
@@ -82,73 +194,23 @@
       box-shadow: none;
     }
 
-    .desc-input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 60px;
-      border: 1.5px solid #FFD5DE;
-      margin: 15px 0;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .desc-input:focus {
-      border-color: #F25E7A;
-    }
-
-    .tag-select {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
-
-    .tag-option {
-      background: #FFE4EA;
-      padding: 6px 16px;
-      border-radius: 30px;
-      font-size: 13px;
-      cursor: pointer;
-      color: #C25E78;
-      transition: 0.2s;
-    }
-
-    .tag-option.selected {
-      background: #F25E7A;
-      color: white;
-    }
-
-    .category-select {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .category-option {
-      background: #FFF1F3;
-      border: 1.5px solid #FFD5DE;
-      color: #C25E78;
-      padding: 10px 8px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .category-option.selected {
-      background: #F25E7A;
-      color: white;
-      border-color: #F25E7A;
-    }
-
     .success-message {
       background: #E8F5E9;
       color: #4CAF50;
       padding: 10px;
-      border-radius: 30px;
+      border-radius: 22px;
       margin-top: 15px;
       font-size: 13px;
+    }
+
+    .tip-card {
+      background: #FFF0F3;
+      border-radius: 24px;
+      padding: 16px;
+      margin-top: 18px;
+      color: #A36F7D;
+      font-size: 13px;
+      line-height: 1.7;
     }
 
     .bottom-nav {
@@ -156,14 +218,17 @@
       bottom: 0;
       left: 0;
       right: 0;
-      max-width: 500px;
+      max-width: 760px;
       margin: 0 auto;
       background: rgba(255,255,255,0.96);
       backdrop-filter: blur(20px);
       display: flex;
       justify-content: space-around;
       padding: 12px 24px 20px;
-      border-top: 1px solid #FFD9E1;
+      border: 1px solid #FFD9E1;
+      border-bottom: none;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
     }
 
     .nav-item {
@@ -174,42 +239,37 @@
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      color: #C3899A;
+      color: #7F7178;
       cursor: pointer;
+      min-width: 68px;
     }
 
     .nav-item.active {
       color: #F25E7A;
-      font-weight: 600;
-    }
-
-    .file-input {
-      display: none;
-    }
-
-    .info-card {
-      background: #FFF0F3;
-      border-radius: 32px;
-      padding: 16px;
-      margin-top: 20px;
+      font-weight: 800;
     }
   </style>
 </head>
 <body>
-<div class="container">
-  <div class="page-title">📸 上传单品</div>
-  <p style="color:#B47587; margin-bottom: 12px;">拍照或从相册选择，AI帮你识别分类</p>
+<main class="container">
+  <section class="header">
+    <button class="back-btn" onclick="window.location.href='./wardrobe.html'">←</button>
+    <div>
+      <div class="page-title">上传服装图片</div>
+      <div class="page-desc">上传服装图片，保存到你的个人衣橱。</div>
+    </div>
+  </section>
 
-  <div class="upload-card">
+  <section class="upload-card">
     <div class="preview-box" id="previewArea">
-      🖼️ 点击上传图片<br>支持 JPG/PNG
+      🖼️ 点击上传服装图片<br>支持 JPG / PNG
     </div>
     <input type="file" id="imageUpload" accept="image/*" class="file-input">
 
-    <input type="text" id="descInput" class="desc-input" placeholder="给这套穿搭起个名字～ (例如：春日粉白约会look)">
+    <input type="text" id="descInput" class="desc-input" placeholder="给衣服起个名字，例如：粉色连衣裙">
 
-    <div style="text-align: left;">
-      <div style="font-size:13px; color:#C2768A; margin-bottom: 8px;">👗 选择服装类型</div>
+    <div class="form-block">
+      <div class="form-label">选择服装类型</div>
       <div class="category-select" id="categorySelect">
         <button type="button" class="category-option selected" data-category="top">上装</button>
         <button type="button" class="category-option" data-category="bottom">下装</button>
@@ -217,8 +277,8 @@
       </div>
     </div>
 
-    <div style="text-align: left;">
-      <div style="font-size:13px; color:#C2768A; margin-bottom: 8px;">🏷️ 添加标签</div>
+    <div class="form-block">
+      <div class="form-label">添加标签</div>
       <div class="tag-select" id="tagSelect">
         <span class="tag-option" data-tag="通勤">#通勤</span>
         <span class="tag-option" data-tag="约会">#约会</span>
@@ -230,27 +290,20 @@
     </div>
 
     <button class="btn-pink" id="triggerUploadBtn">+ 选择图片</button>
-    <button class="btn-pink btn-outline" id="saveWardrobeBtn" style="display: none;">💾 保存到衣橱</button>
-    <button class="btn-pink btn-outline" id="fakeAIBtn" onclick="window.location.href='ai-match.html'">✨ AI 智能搭配推荐</button>
+    <button class="btn-pink btn-outline" id="saveWardrobeBtn" style="display: none;">保存到衣橱</button>
     <div id="uploadMessage" style="margin-top: 16px; font-size:13px;"></div>
-  </div>
+  </section>
 
-  <div class="info-card">
-    <div style="font-weight: 600; margin-bottom: 8px;">🏷️ 热门标签</div>
-    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#通勤</span>
-      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#约会</span>
-      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#粉白穿搭</span>
-      <span style="background:#FFE4EA; padding:6px 14px; border-radius:30px;">#法式</span>
-    </div>
-    <div style="margin-top: 12px; font-size:13px; color:#D9869C;">✨ 授权淘宝导入订单更方便 &gt;</div>
-  </div>
-</div>
+  <section class="tip-card">
+    建议上传主体完整、背景干净的服装图。保存后可以在「AI虚拟试衣」页面直接从衣橱选择。
+  </section>
+</main>
 
 <div class="bottom-nav">
-  <button class="nav-item" onclick="window.location.href='index.html'">🏠 首页</button>
-  <button class="nav-item active" onclick="window.location.href='upload.html'">📤 上传</button>
-  <button class="nav-item" onclick="window.location.href='wardrobe.html'">👚 衣橱·圈子</button>
+  <button class="nav-item" onclick="window.location.href='./index.html'">🏠<span>首页/试衣</span></button>
+  <button class="nav-item active" onclick="window.location.href='./wardrobe.html'">👚<span>衣橱</span></button>
+  <button class="nav-item" onclick="window.location.href='./history.html'">🕘<span>历史</span></button>
+  <button class="nav-item" onclick="window.location.href='./colortest.html'">♡<span>测试</span></button>
 </div>
 
 <script src="../assets/js/wardrobe-upload-page.js"></script>
