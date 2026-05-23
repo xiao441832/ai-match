@@ -1,0 +1,36 @@
+:root {
+  --color-page: #FFF5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #FFF0F3;
+  --color-primary: #F25E7A;
+  --color-primary-dark: #E83E69;
+  --color-border: #FFD9E1;
+  --color-text: #302B31;
+  --color-muted: #9B7782;
+  --radius-lg: 32px;
+  --radius-md: 24px;
+  --shadow-soft: 0 18px 40px rgba(242, 94, 122, 0.08);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}

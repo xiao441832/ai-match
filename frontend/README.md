@@ -20,6 +20,16 @@ frontend/
     photosearch.html
   assets/
     css/
+      base.css
+      components.css
+      pages/
+        home.css
+        tryon.css
+        wardrobe.css
+        upload.css
+        history.css
+        colortest.css
+        login.css
     js/
       tryon-page.js
       tryon-history-page.js
@@ -45,11 +55,13 @@ http://127.0.0.1:8000/pages/aiportrait.html
 
 - 页面文件统一放在 `frontend/pages/`。
 - 公共脚本放在 `frontend/assets/js/`。
-- 公共样式后续放在 `frontend/assets/css/`。
+- 公共样式放在 `frontend/assets/css/`，页面样式放在 `frontend/assets/css/pages/`。
+- 核心页面不再直接写 `<style>`，新增样式优先进入公共 CSS 或对应页面 CSS。
+- 使用 `node frontend/scripts/check-frontend-structure.js` 检查核心页面和核心脚本模板是否残留内联样式。
 - 图片资源后续放在 `frontend/assets/images/`。
 - API Key、OSS 密钥、百炼密钥不能写入前端。
 - 当前页面仍保持原来的粉白圆角移动端风格。
-- 首页入口按核心功能、辅助功能、实验功能分组。
+- 首页只保留 AI 虚拟试衣、我的衣橱、试衣历史、穿搭测试四个核心入口。
 - `history.html` 读取后端试衣任务历史，不再使用本地模拟历史。
 - `upload.html` 调用后端保存衣橱单品，图片由后端上传 OSS。
 - `wardrobe.html` 读取后端衣橱列表，并支持删除当前用户单品。

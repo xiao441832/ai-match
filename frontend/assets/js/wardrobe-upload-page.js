@@ -19,8 +19,12 @@
   let selectedTags = [];
 
   function setMessage(message, type) {
-    const color = type === 'error' ? '#E25C78' : '#CF7F93';
-    msgDiv.innerHTML = `<div style="color:${color};">${message}</div>`;
+    const messageElement = document.createElement('div');
+    messageElement.className = type === 'error'
+      ? 'upload-message-text upload-message-text--error'
+      : 'upload-message-text upload-message-text--info';
+    messageElement.textContent = message;
+    msgDiv.replaceChildren(messageElement);
   }
 
   function resetForm() {

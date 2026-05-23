@@ -4,387 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>AI虚拟试衣 | Lookie</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #FFF5F7;
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      padding-bottom: 88px;
-      color: #6B5260;
-    }
-
-    .header {
-      background: white;
-      padding: 20px 20px 12px;
-      border-bottom-left-radius: 32px;
-      border-bottom-right-radius: 32px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .back-btn {
-      background: #FFE4EA;
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 30px;
-      font-size: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #F25E7A;
-    }
-
-    .page-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #F25E7A;
-      flex: 1;
-    }
-
-    .content {
-      width: min(820px, 100%);
-      margin: 0 auto;
-      padding: 20px 18px;
-    }
-
-    .tryon-card {
-      background: white;
-      border-radius: 32px;
-      padding: 24px;
-      margin-bottom: 20px;
-      border: 1px solid #FFE3E8;
-    }
-
-    .section-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #DE6D86;
-      margin-bottom: 12px;
-    }
-
-    .upload-area {
-      background: #FFF1F3;
-      border-radius: 24px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      border: 2px dashed #FFCAD4;
-      margin-bottom: 18px;
-      transition: all 0.2s;
-    }
-
-    .upload-area:hover {
-      background: #FFE8ED;
-    }
-
-    .upload-title {
-      font-weight: 700;
-      color: #C25E78;
-      margin-bottom: 6px;
-    }
-
-    .upload-tip {
-      font-size: 12px;
-      color: #D9869C;
-      line-height: 1.5;
-    }
-
-    .preview-img {
-      max-width: 100%;
-      max-height: 180px;
-      border-radius: 16px;
-      margin-top: 10px;
-      object-fit: cover;
-    }
-
-    .wardrobe-list {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 2px 0 12px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .wardrobe-list::-webkit-scrollbar {
-      display: none;
-    }
-
-    .wardrobe-choice {
-      flex: 0 0 108px;
-      border: 1.5px solid #FFD5DE;
-      background: #FFF8FA;
-      border-radius: 20px;
-      padding: 8px;
-      cursor: pointer;
-      color: #8B5A68;
-      text-align: left;
-      transition: 0.2s;
-    }
-
-    .wardrobe-choice.active {
-      border-color: #F25E7A;
-      box-shadow: 0 0 0 2px #FFE1E8;
-      background: #FFF0F3;
-    }
-
-    .wardrobe-thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      object-fit: cover;
-      background: #FFEAF0;
-      margin-bottom: 8px;
-    }
-
-    .wardrobe-choice-name {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 32px;
-    }
-
-    .wardrobe-choice-meta {
-      font-size: 11px;
-      color: #D9869C;
-      margin-top: 4px;
-    }
-
-    .wardrobe-empty {
-      width: 100%;
-      background: #FFF8FA;
-      border: 1px solid #FFE3E8;
-      border-radius: 20px;
-      padding: 14px;
-      font-size: 13px;
-      color: #C2768A;
-      line-height: 1.6;
-    }
-
-    .type-options {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 10px 0 18px;
-    }
-
-    .type-option {
-      border: 1.5px solid #FFD5DE;
-      background: #FFF7F9;
-      color: #C25E78;
-      border-radius: 18px;
-      padding: 10px 6px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .type-option.active {
-      background: #F25E7A;
-      color: white;
-      border-color: #F25E7A;
-    }
-
-    .btn-pink {
-      background: #F25E7A;
-      border: none;
-      border-radius: 60px;
-      padding: 14px;
-      width: 100%;
-      font-weight: bold;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 12px;
-      transition: 0.2s;
-    }
-
-    .btn-pink:active {
-      transform: scale(0.97);
-    }
-
-    .btn-pink:disabled {
-      cursor: not-allowed;
-      opacity: 0.72;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid #F9B8C4;
-      color: #E96A85;
-      box-shadow: none;
-    }
-
-    .result-area {
-      background: #FFF0F3;
-      border-radius: 24px;
-      padding: 20px;
-      margin-top: 20px;
-      text-align: center;
-      display: none;
-    }
-
-    .result-img {
-      max-width: 100%;
-      border-radius: 20px;
-      margin-top: 12px;
-    }
-
-    .status-text {
-      font-size: 13px;
-      color: #D9869C;
-      margin-top: 12px;
-      line-height: 1.6;
-    }
-
-    .download-btn {
-      display: none;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .tutorial-section {
-      background: linear-gradient(135deg, #FFF5F0, #FFF0F3);
-      border-radius: 28px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .tutorial-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #F25E7A;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-      color: #B87A89;
-    }
-
-    .step-number {
-      width: 28px;
-      height: 28px;
-      background: #F25E7A;
-      color: white;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-
-    .example-hint {
-      background: #FFE8ED;
-      border-radius: 20px;
-      padding: 12px;
-      margin-top: 16px;
-      font-size: 13px;
-      color: #E25C78;
-      line-height: 1.5;
-    }
-
-    .example-btn {
-      background: #F25E7A;
-      border: none;
-      border-radius: 40px;
-      padding: 8px 20px;
-      color: white;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 12px;
-      font-size: 14px;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      max-width: 760px;
-      margin: 0 auto;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(20px);
-      display: flex;
-      justify-content: space-around;
-      padding: 12px 24px 20px;
-      border: 1px solid #FFD9E1;
-      border-bottom: none;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      color: #C3899A;
-      cursor: pointer;
-      background: none;
-      border: none;
-      min-width: 68px;
-    }
-
-    .nav-item.active {
-      color: #F25E7A;
-      font-weight: 800;
-    }
-
-    .loading-spinner {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      border: 2px solid #FFD5DE;
-      border-top: 2px solid #F25E7A;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      vertical-align: middle;
-      margin-right: 6px;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/tryon.css">
 </head>
 <body>
 <div class="header">
   <button class="back-btn" onclick="window.location.href='index.html'">←</button>
   <div class="page-title">AI虚拟试衣</div>
-  <div style="width: 40px;"></div>
+  <div class="header-spacer"></div>
 </div>
 
 <div class="content">
@@ -421,24 +49,24 @@
     <div class="upload-area" id="personUpload">
       <div class="upload-title" id="personUploadTitle">👤 点击上传人物照片</div>
       <div class="upload-tip">建议正面站立、全身或半身清晰</div>
-      <img id="personPreview" class="preview-img" style="display:none;" alt="人物预览">
+      <img id="personPreview" class="preview-img is-hidden" alt="人物预览">
     </div>
-    <input type="file" id="personFile" accept="image/*" style="display:none;">
+    <input type="file" id="personFile" accept="image/*" class="file-input">
 
-    <div class="section-label" style="margin-top: 10px;">步骤 2：上传衣服图</div>
+    <div class="section-label section-label--spaced">步骤 2：上传衣服图</div>
     <div class="upload-area" id="clothUpload">
       <div class="upload-title" id="clothUploadTitle">👚 点击上传衣服照片</div>
       <div class="upload-tip">平铺图或模特图均可</div>
-      <img id="clothPreview" class="preview-img" style="display:none;" alt="衣服预览">
+      <img id="clothPreview" class="preview-img is-hidden" alt="衣服预览">
     </div>
-    <input type="file" id="clothFile" accept="image/*" style="display:none;">
+    <input type="file" id="clothFile" accept="image/*" class="file-input">
 
-    <div class="section-label" style="margin-top: 10px;">也可以从衣橱选择</div>
+    <div class="section-label section-label--spaced">也可以从衣橱选择</div>
     <div class="wardrobe-list" id="wardrobeList">
       <div class="wardrobe-empty">正在读取衣橱...</div>
     </div>
 
-    <div class="section-label" style="margin-top: 10px;">步骤 3：确认服装类型</div>
+    <div class="section-label section-label--spaced">步骤 3：确认服装类型</div>
     <div class="type-options" id="clothTypeOptions">
       <button type="button" class="type-option active" data-type="top">上装</button>
       <button type="button" class="type-option" data-type="bottom">下装</button>
@@ -458,7 +86,7 @@
 
   <div class="tryon-card">
     <div class="section-label">关于 AI 虚拟试衣</div>
-    <p style="font-size:13px; color:#B87A89; line-height:1.6;">
+    <p class="tryon-about-text">
       本功能会把人物图和服装图上传到 OSS，再调用阿里云百炼 aitryon-plus 创建试衣任务。
       生成成功后，点击下载即可把结果图保存到你的本地设备。
     </p>

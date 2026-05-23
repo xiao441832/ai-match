@@ -4,127 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>登录 · Lookie 粉白衣橱</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
-      background: linear-gradient(145deg, #FFF0F3 0%, #FFE4E9 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .login-card {
-      max-width: 420px;
-      width: 100%;
-      background: white;
-      border-radius: 56px;
-      box-shadow: 0 30px 45px -20px rgba(242, 94, 122, 0.3);
-      padding: 40px 28px 48px;
-      transition: all 0.3s ease;
-    }
-
-    .logo {
-      text-align: center;
-      font-size: 44px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #F25E7A, #FF9EB0);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #E38B9F;
-      font-size: 14px;
-      margin-bottom: 32px;
-    }
-
-    .input-group {
-      margin-bottom: 20px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: #B95D74;
-      margin-bottom: 6px;
-      margin-left: 8px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 60px;
-      border: 1.5px solid #FFD5DE;
-      background: #FFFBFB;
-      font-size: 15px;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    .input-group input:focus {
-      border-color: #F5829B;
-      box-shadow: 0 0 0 3px rgba(245, 130, 155, 0.1);
-    }
-
-    .btn-pink {
-      background: #F25E7A;
-      width: 100%;
-      border: none;
-      border-radius: 60px;
-      padding: 14px;
-      color: white;
-      font-weight: 700;
-      font-size: 17px;
-      margin-top: 8px;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(242, 94, 122, 0.25);
-      transition: 0.2s;
-    }
-
-    .btn-pink:active {
-      transform: scale(0.97);
-      background: #E14767;
-    }
-
-    .switch-text {
-      text-align: center;
-      margin-top: 24px;
-      color: #9C6E7C;
-      font-size: 14px;
-    }
-
-    .switch-text span {
-      color: #F25E7A;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .error-msg {
-      color: #E25C78;
-      font-size: 12px;
-      margin-top: 5px;
-      margin-left: 12px;
-    }
-
-    .success-msg {
-      color: #4CAF50;
-      font-size: 12px;
-      margin-top: 5px;
-      margin-left: 12px;
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/login.css">
 </head>
 <body>
 <div class="login-card">
@@ -141,7 +23,7 @@
       <label>🔒 密码</label>
       <input type="password" id="loginPass" placeholder="请输入密码">
     </div>
-    <div id="loginError" class="error-msg" style="display: none;"></div>
+    <div id="loginError" class="error-msg is-hidden"></div>
     <button class="btn-pink" id="loginBtn">登录 →</button>
     <div class="switch-text">
       还没有账号？ <span id="showRegisterBtn">立即注册</span>
@@ -149,7 +31,7 @@
   </div>
 
   <!-- 注册表单 -->
-  <div id="registerForm" style="display: none;">
+  <div id="registerForm" class="is-hidden">
     <div class="input-group">
       <label>✨ 昵称（用于显示）</label>
       <input type="text" id="regName" placeholder="如：蒲漫野">
@@ -162,8 +44,8 @@
       <label>🔐 密码（至少6位）</label>
       <input type="password" id="regPass" placeholder="至少6个字符">
     </div>
-    <div id="regError" class="error-msg" style="display: none;"></div>
-    <div id="regSuccess" class="success-msg" style="display: none;"></div>
+    <div id="regError" class="error-msg is-hidden"></div>
+    <div id="regSuccess" class="success-msg is-hidden"></div>
     <button class="btn-pink" id="registerConfirmBtn">注册并登录 →</button>
     <div class="switch-text">
       已有账号？ <span id="showLoginBtn">去登录</span>

@@ -55,9 +55,9 @@
     historyList.innerHTML = `
       <div class="empty-state">
         <div class="empty-icon">👗</div>
-        <div style="font-weight:800; color:#F25E7A; margin-bottom:8px;">还没有试衣记录</div>
-        <div style="font-size:13px; line-height:1.6;">先去上传人物图和衣服图，生成一次 AI 试穿效果吧。</div>
-        <a class="btn-pink" href="aiportrait.html" style="display:block; margin-top:18px;">开始第一次试衣</a>
+        <div class="empty-title">还没有试衣记录</div>
+        <div class="empty-desc">先去上传人物图和衣服图，生成一次 AI 试穿效果吧。</div>
+        <a class="btn-pink empty-cta" href="aiportrait.html">开始第一次试衣</a>
       </div>
     `;
   }
@@ -66,8 +66,8 @@
     historyList.innerHTML = `
       <div class="empty-state">
         <div class="empty-icon">⚠️</div>
-        <div style="font-weight:800; color:#F25E7A; margin-bottom:8px;">读取失败</div>
-        <div style="font-size:13px; line-height:1.6;">${message}</div>
+        <div class="empty-title">读取失败</div>
+        <div class="empty-desc">${message}</div>
       </div>
     `;
   }

@@ -1,0 +1,225 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #FFF5F7;
+      color: #332B31;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding-bottom: 96px;
+    }
+
+    .page {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      padding: 22px 18px 0;
+    }
+
+    .header {
+      background: white;
+      padding: 20px;
+      border-radius: 30px;
+      border: 1px solid #FFE3EA;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #F25E7A;
+    }
+
+    .header-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #A98994;
+    }
+
+    .user-chip {
+      background: #FFF0F3;
+      color: #D95F78;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .wardrobe-stats {
+      background: white;
+      border-radius: 28px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid #FFE3EA;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      color: #5F4B54;
+      font-weight: 800;
+    }
+
+    .upload-link {
+      background: #F25E7A;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .category-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .category-tag {
+      background: #FFF0F3;
+      padding: 7px 14px;
+      border-radius: 40px;
+      font-size: 13px;
+      color: #C25E78;
+      font-weight: 700;
+    }
+
+    .clothes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .clothes-item {
+      background: white;
+      border: 1px solid #FFE3EA;
+      border-radius: 24px;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clothes-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #FFEAF0;
+      margin-bottom: 10px;
+    }
+
+    .clothes-name {
+      color: #3B3036;
+      font-weight: 800;
+      line-height: 1.4;
+      min-height: 36px;
+    }
+
+    .clothes-meta {
+      color: #C2768A;
+      font-size: 12px;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .delete-clothes {
+      border: none;
+      background: #FFE4EA;
+      color: #E25C78;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .empty-area {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      width: 100%;
+      background: white;
+      border: 1px dashed #FFC8D4;
+      border-radius: 28px;
+      color: #C2768A;
+    }
+
+    .empty-icon {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .empty-text {
+      color: #C2768A;
+    }
+
+    .btn-mini {
+      background: #F25E7A;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 18px;
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 24px 20px;
+      border: 1px solid #FFD9E1;
+      border-bottom: none;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #7F7178;
+      cursor: pointer;
+      min-width: 68px;
+    }
+
+    .nav-item.active {
+      color: #F25E7A;
+      font-weight: 800;
+    }
+
+    @media (min-width: 760px) {
+      .clothes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }

@@ -54,9 +54,9 @@
 
   function renderEmpty(message) {
     wardrobeGrid.innerHTML = `
-      <div class="empty-area" style="width:100%;">
-        <div style="font-size:42px; margin-bottom:10px;">👚</div>
-        <div style="color:#C2768A;">${escapeHtml(message)}</div>
+      <div class="empty-area">
+        <div class="empty-icon">👚</div>
+        <div class="empty-text">${escapeHtml(message)}</div>
         <button class="btn-mini" onclick="window.location.href='upload.html'">+ 上传第一件衣服</button>
       </div>
     `;
