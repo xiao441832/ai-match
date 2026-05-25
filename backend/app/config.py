@@ -8,6 +8,22 @@ INSTANCE_DIR = BASE_DIR / "instance"
 load_dotenv(BASE_DIR / ".env")
 
 
+def _is_production_env():
+    return any(
+        os.getenv(name, "").strip().lower() == "production"
+        for name in ("FLASK_ENV", "APP_ENV")
+    )
+
+
+def resolve_secret_key():
+    secret_key = os.getenv("SECRET_KEY", "").strip()
+    if secret_key:
+        return secret_key
+    if _is_production_env():
+        raise RuntimeError("生产环境必须配置 SECRET_KEY")
+    return "dev-secret-key"
+
+
 def sqlite_database_uri():
     db_path = Path(os.getenv("SQLITE_DB_PATH") or INSTANCE_DIR / "ai_match.sqlite3")
     if not db_path.is_absolute():
@@ -17,7 +33,7 @@ def sqlite_database_uri():
 
 
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+    SECRET_KEY = resolve_secret_key()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or sqlite_database_uri()
     AUTH_TOKEN_MAX_AGE_SECONDS = int(os.getenv("AUTH_TOKEN_MAX_AGE_SECONDS", "604800"))
