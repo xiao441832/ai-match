@@ -20,6 +20,10 @@ class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or sqlite_database_uri()
+    AUTH_TOKEN_MAX_AGE_SECONDS = int(os.getenv("AUTH_TOKEN_MAX_AGE_SECONDS", "604800"))
+    ADMIN_ACCOUNT = os.getenv("ADMIN_ACCOUNT", "").strip()
+    ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
+    ADMIN_NICKNAME = os.getenv("ADMIN_NICKNAME", "管理员").strip() or "管理员"
 
     MAX_IMAGE_MB = int(os.getenv("MAX_IMAGE_MB", "5"))
     MAX_CONTENT_LENGTH = MAX_IMAGE_MB * 1024 * 1024 * 2
